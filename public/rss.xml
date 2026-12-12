@@ -1,12 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Ospreyn: South African Economy &amp; Regulation</title>
+    <title>Lehlohonolo Seokwe: Researcher, Political Risk Analyst, and Political Economist</title>
     <link>https://ospreyn.com</link>
-    <description>Independent analysis of the South African economy and its regulators. Every figure traces to a cited public source, and anything unchecked is flagged in the verification register.</description>
+    <description>He is  the  founder of Ospreyn and also a  Research Associate at Stellenbosch University&apos;s Centre for Research on Democracy. His work looks at how South Africa&apos;s economy, its regulators and its politics shape one another, including questions of democratic consolidation and backsliding, and what that means for decision-makers in finance, policy, regulation and public affairs.</description>
     <language>en-ZA</language>
-    <lastBuildDate>Sat, 07 Nov 2026 17:42:27 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 06:15:34 GMT</lastBuildDate>
     <atom:link href="https://ospreyn.com/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Rand Edges Weaker at R17.44 as Oil Hovers Near $95 and Growth Rebounds</title>
+      <link>https://ospreyn.com/briefs#rand-firms-on-surprise-growth-rebound-as-pretoria-eyes-state-run-petrol-stations</link>
+      <guid isPermaLink="true">https://ospreyn.com/briefs#rand-firms-on-surprise-growth-rebound-as-pretoria-eyes-state-run-petrol-stations</guid>
+      <pubDate>Wed, 02 Dec 2026 08:00:00 GMT</pubDate>
+      <category>The rand&apos;s performance against major currencies and what oil near $95 a barrel means for South Africa, 2 December 2026</category>
+      <description>The rand firmed on Tuesday, 1 December, after data showed South Africa&apos;s economy growing again. Statistics South Africa reported that GDP rose 0.4% quarter-on-quarter, seasonally adjusted, in the third quarter, after a revised 0.1% contraction in the second. At 1240 GMT on Tuesday the rand traded at 17.3274 to the dollar, up about 0.2% on the previous close. The JSE Top-40 rose 1%, and the yield on the benchmark 2035 government bond edged up 1 basis point to 8.58%.</description>
+    </item>
+    <item>
+      <title>Beyond the Numbers: Decoding South Africa’s Economic Rebasing and Debt Reality</title>
+      <link>https://ospreyn.com/briefs#beyond-the-numbers-decoding-south-africa%E2%80%99s-economic-rebasing-and-debt-reality</link>
+      <guid isPermaLink="true">https://ospreyn.com/briefs#beyond-the-numbers-decoding-south-africa%E2%80%99s-economic-rebasing-and-debt-reality</guid>
+      <pubDate>Sat, 07 Nov 2026 08:00:00 GMT</pubDate>
+      <category>Fiscal Policy and GDP Rebasing</category>
+      <description>South Africa’s economic landscape has received a welcome injection of optimism following a pivotal data update from the National Treasury. By revising the country&apos;s debt-to-gross domestic product (GDP) ratio sharply lower, driven by a routine structural update showing the economy was actually 5.3% larger than previously measured, policymakers have been handed a stronger macro-economic baseline.
+However, beneath the surface of these improved metrics lies a more nuanced story about structural growth, fiscal discipline, and what these changes truly mean for the average South African.</description>
+    </item>
+    <item>
+      <title>Defence on a Shoestring: Why Treasury’s Mid-Term Budget Leaves the SANDF Short.</title>
+      <link>https://ospreyn.com/briefs#defence-on-a-shoestring-why-treasury%E2%80%99s-mid-term-budget-leaves-the-sandf-short</link>
+      <guid isPermaLink="true">https://ospreyn.com/briefs#defence-on-a-shoestring-why-treasury%E2%80%99s-mid-term-budget-leaves-the-sandf-short</guid>
+      <pubDate>Fri, 30 Oct 2026 08:00:00 GMT</pubDate>
+      <category>South African defence funding in the 2026 Medium-Term Budget Policy Statement (MTBPS), set against Treasury’s priorities for state-owned entities</category>
+      <description>The MTBPS gives the defence department a bigger headline budget, but most of the increase is not new Treasury money. The salary bill is already heading for an overspend, the air force is flying far below target, and soldiers lack basic equipment. Meanwhile, the state is backing struggling state companies with billions in guarantees. The author argues that defence is being asked to do more with less, and that Parliament should demand clarity on what the money does and does not buy.</description>
+    </item>
     <item>
       <title>After the Grey List: What South Africa’s FATF Exit Changes, and What Comes Next</title>
       <link>https://ospreyn.com/briefs#after-the-fatf-grey-list</link>
