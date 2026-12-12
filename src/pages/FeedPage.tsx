@@ -4,6 +4,7 @@
  */
 
 import React, { useState } from 'react';
+import { PageHero } from '../components/PageHero';
 import { Check, Copy, ExternalLink, Rss } from 'lucide-react';
 import { SITE } from '../content/site';
 import { PUBLISHED_ARTICLES } from '../content/articles';
@@ -23,16 +24,10 @@ export const FeedPage: React.FC = () => {
   };
 
   return (
-    <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-      <div className="flex items-center gap-2 text-xs font-mono text-emerald-800 dark:text-emerald-400 font-semibold uppercase tracking-wider mb-2">
-        <Rss size={14} aria-hidden="true" />
-        <span>Follow {SITE.name}</span>
-      </div>
-      <h1 className="text-3xl sm:text-4xl font-serif font-bold text-slate-900 dark:text-slate-100">Get new briefs in your reader</h1>
-      <p className="mt-4 text-slate-600 dark:text-slate-300 leading-relaxed">
-        An RSS feed lets a reader app such as Feedly or Inoreader check for new briefs for you. The feed address is meant for those apps, so opening it in a browser only shows code. Copy it and paste it into your reader.
-      </p>
-
+    <>
+    <PageHero slot="cape-town-cbd" eyebrow="RSS feed" title="Follow Ospreyn in your reader" intro="An RSS feed lets a reader app such as Feedly or Inoreader check for new research for you." />
+    <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 mt-4 pb-4">
+      <p className="leading-relaxed text-slate-600 dark:text-slate-300">The feed address is meant for those apps, so opening it in a browser only shows code. Copy it and paste it into your reader.</p>
       <div className="mt-6 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
         <p className="text-xs font-mono text-slate-500 dark:text-slate-400 mb-2">Feed address</p>
         <div className="flex flex-wrap items-center gap-2">
@@ -75,5 +70,6 @@ export const FeedPage: React.FC = () => {
         </section>
       )}
     </div>
+    </>
   );
 };

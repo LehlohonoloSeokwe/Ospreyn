@@ -4,6 +4,7 @@
  */
 
 import React from 'react';
+import { PageHero } from '../components/PageHero';
 import { Link } from 'react-router-dom';
 import { Mail } from 'lucide-react';
 import { CORRECTIONS } from '../content/corrections';
@@ -15,11 +16,9 @@ const fmt = (iso: string) => {
 };
 
 export const CorrectionsPage: React.FC = () => (
-  <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-    <h1 className="text-3xl sm:text-4xl font-serif font-bold text-slate-900 dark:text-slate-100">Corrections and methods</h1>
-    <p className="mt-4 text-slate-600 dark:text-slate-300 leading-relaxed">
-      When a figure or statement on {SITE.name} is wrong, it is corrected on the page and recorded here, with what it said before and why it changed.
-    </p>
+  <>
+  <PageHero slot="banking-finance" eyebrow="Corrections and methods" title="Corrections and methods" intro="When a figure or statement on Ospreyn is wrong, it is corrected on the page and recorded here, with what it said before and why it changed." />
+  <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 mt-4 pb-4">
 
     <section className="mt-10" aria-labelledby="methods-heading">
       <h2 id="methods-heading" className="text-xl font-serif font-semibold text-slate-900 dark:text-slate-100">How figures are sourced</h2>
@@ -65,4 +64,5 @@ export const CorrectionsPage: React.FC = () => (
       )}
     </section>
   </div>
+  </>
 );

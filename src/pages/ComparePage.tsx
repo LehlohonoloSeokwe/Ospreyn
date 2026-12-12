@@ -4,6 +4,7 @@
  */
 
 import React, { useState, useEffect } from 'react';
+import { PageHero } from '../components/PageHero';
 import { ArrowLeftRight, HelpCircle, Layers } from 'lucide-react';
 import { IndicatorDataset } from '../types';
 import { DualAxisCompare } from '../components/DualAxisCompare';
@@ -46,22 +47,9 @@ export const ComparePage: React.FC = () => {
   }, [selectedA, selectedB]);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-      {/* Title */}
-      <div className="mb-8 max-w-3xl">
-        <div className="flex items-center gap-2 text-xs font-mono text-emerald-800 dark:text-emerald-400 font-semibold uppercase tracking-wider mb-2">
-          <ArrowLeftRight size={14} />
-          <span>Cross-Series Econometric Comparison</span>
-        </div>
-
-        <h1 className="text-3xl sm:text-4xl font-serif font-bold text-slate-900 dark:text-slate-100 tracking-tight">
-          Macroeconomic Series Comparison
-        </h1>
-
-        <p className="mt-3 text-base text-slate-600 dark:text-slate-300 font-sans leading-relaxed">
-          Plot two South African macroeconomic time series on a synchronized time axis. Evaluate policy lags, monetary transmission dynamics (e.g. CPI Inflation vs. SARB Repo Rate), and fiscal feedback loops.
-        </p>
-      </div>
+    <>
+      <PageHero slot="markets-trading" eyebrow="Compare indicators" title="Compare two indicators" intro="Plot two South African time series on a shared axis to study policy lags, monetary transmission and fiscal feedback, for example inflation against the repo rate." />
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 pb-4">
 
       {/* Selectors Bar */}
       <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 mb-8 shadow-xs">
@@ -174,5 +162,6 @@ export const ComparePage: React.FC = () => {
         </>
       )}
     </div>
+    </>
   );
 };

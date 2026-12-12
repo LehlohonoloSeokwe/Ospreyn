@@ -90,3 +90,20 @@ Every dataset records its source, unit, frequency, last period and retrieval dat
 ## Deployment
 
 Netlify, configured in `netlify.toml`. See `GO-LIVE.md` for the full steps, including how to retire the old site safely.
+
+## Photography
+
+Editorial photographs are slots defined in `src/content/photos.ts`. A slot with no photograph shows an original navy illustration, so the layout never breaks.
+
+To add a photograph: download it from Pexels or Unsplash, confirm its licence on the photo page, save it as `photo-originals/<slot>.jpg`, add an entry to `photo-credits.json` (slot, title, photographer, source, pageUrl, licence, licenceUrl, verifiedOn), then run `npm run photos:build`. This writes responsive WebP files to `public/images/` and regenerates `ASSET-ATTRIBUTION.md`. A photo with no credits entry is skipped. Commit `public/images/`, `photo-credits.json` and `ASSET-ATTRIBUTION.md`.
+
+Suggested searches per slot: johannesburg-skyline (Johannesburg skyline, Sandton), cape-town-cbd (Cape Town city bowl), port-container-terminal (Durban or Cape Town container terminal), mining-operations (South Africa mine headgear), banking-finance (bank building, financial district), retail-street (South African street market or mall), ict-technology (telecoms mast, data centre), energy-grid (transmission lines, power station), government-institutions (Union Buildings, Parliament), markets-trading (currency, trading screens).
+
+### Uploading photos from the admin page (no code needed)
+
+1. Open `/admin/` and sign in, then choose **Site photos** and open a photo position (each one lists the pages it appears on).
+2. Click the photo box and upload a JPG, PNG or WebP at least 1600 px wide and under 2 MB.
+3. Choose **Where it came from** (Pexels, Unsplash, Pixabay, Own photograph, or Commissioned or licensed). The photo only appears on the site once this is chosen. Add the photographer and the link to the original page for stock photos.
+4. Save. The change is committed and the site rebuilds; the new photo appears after the deploy finishes.
+
+For a single article, use **Articles and briefs**, open the article and upload under **Article picture**. Without an upload the site picks a matching picture automatically. Uploads are stored in `public/uploads/`. A photo that fails to load falls back to the built-in image and then to the illustration, so a bad upload never breaks a page.

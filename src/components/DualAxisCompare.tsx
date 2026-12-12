@@ -74,7 +74,7 @@ export const DualAxisCompare: React.FC<DualAxisCompareProps> = ({
               dataKey="period"
               tickLine={false}
               axisLine={{ stroke: '#94a3b8' }}
-              tick={{ fill: '#64748b', fontSize: 11, fontFamily: 'monospace' }}
+              tick={{ fill: '#64748b', fontSize: 11, fontFamily: 'Public Sans Variable, sans-serif' }}
               dy={6}
             />
             {/* Left Axis for Series A */}
@@ -82,7 +82,7 @@ export const DualAxisCompare: React.FC<DualAxisCompareProps> = ({
               yAxisId="left"
               tickLine={false}
               axisLine={false}
-              tick={{ fill: '#047857', fontSize: 11, fontFamily: 'monospace' }}
+              tick={{ fill: '#1d4580', fontSize: 11, fontFamily: 'Public Sans Variable, sans-serif' }}
               tickFormatter={(v) => formatNumber(v, 1)}
               dx={-4}
             />
@@ -92,7 +92,7 @@ export const DualAxisCompare: React.FC<DualAxisCompareProps> = ({
               orientation="right"
               tickLine={false}
               axisLine={false}
-              tick={{ fill: '#4f46e5', fontSize: 11, fontFamily: 'monospace' }}
+              tick={{ fill: '#4f46e5', fontSize: 11, fontFamily: 'Public Sans Variable, sans-serif' }}
               tickFormatter={(v) => formatNumber(v, 1)}
               dx={4}
             />
@@ -117,16 +117,16 @@ export const DualAxisCompare: React.FC<DualAxisCompareProps> = ({
             <Legend
               verticalAlign="top"
               align="right"
-              wrapperStyle={{ paddingBottom: '12px', fontSize: '12px', fontFamily: 'monospace' }}
+              wrapperStyle={{ paddingBottom: '12px', fontSize: '12px', fontFamily: 'Public Sans Variable, sans-serif' }}
             />
             <Line
               yAxisId="left"
               type="monotone"
               dataKey="valA"
               name={`${seriesA.shortName} (${seriesA.unit})`}
-              stroke="#047857"
+              stroke="#1d4580"
               strokeWidth={2.5}
-              dot={{ r: 3, fill: '#047857' }}
+              dot={{ r: 3, fill: '#1d4580' }}
             />
             <Line
               yAxisId="right"

@@ -5,11 +5,17 @@
 
 import React, { useState, useEffect } from 'react';
 import { Building2, Pickaxe, ShoppingBag, Radio, ExternalLink, ShieldCheck, FileText, Scale } from 'lucide-react';
+import { useSearchParams } from 'react-router-dom';
 import { SectorProfile } from '../types';
+import { PageHero } from '../components/PageHero';
+import { Photo } from '../components/Photo';
+import { SECTOR_PHOTO } from '../content/photos';
 
 export const SectorsPage: React.FC = () => {
   const [sectors, setSectors] = useState<SectorProfile[]>([]);
-  const [activeSectorId, setActiveSectorId] = useState<string>('banking');
+  const [params, setParams] = useSearchParams();
+  const activeSectorId = params.get('sector') || 'banking';
+  const setActiveSectorId = (id: string) => setParams({ sector: id }, { replace: true });
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -43,100 +49,57 @@ export const SectorsPage: React.FC = () => {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-      {/* Editorial Title */}
-      <div className="mb-8 max-w-3xl">
-        <div className="flex items-center gap-2 text-xs font-mono text-emerald-800 dark:text-emerald-400 font-semibold uppercase tracking-wider mb-2">
-          <span>Structural Sector Intelligence</span>
-          <span aria-hidden="true">·</span>
-          <span>Stats SA GDP P0441 by Industry</span>
-        </div>
-
-        <h1 className="text-3xl sm:text-4xl font-serif font-bold text-slate-900 dark:text-slate-100 tracking-tight">
-          South African Business Sectors & Regulatory Frameworks
-        </h1>
-
-        <p className="mt-3 text-base text-slate-600 dark:text-slate-300 font-sans leading-relaxed">
-          In-depth policy and regulatory profiles of four key pillars of the South African economy. Evaluates value-added GDP contributions, primary statutory oversight, compliance bottlenecks, and current policy debates. Excludes market speculation and licensed equity prices.
-        </p>
-      </div>
-
+    <>
+      <PageHero
+        slot={SECTOR_PHOTO[activeSector?.id ?? activeSectorId] ?? 'johannesburg-skyline'}
+        eyebrow="Sector coverage"
+        title="Sectors and regulatory frameworks"
+        intro="Policy and regulatory profiles of banking, mining, retail and information and communications technology: who regulates, under which laws, and what is being debated."
+      />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
       {loading ? (
-        <div className="h-96 bg-slate-100 dark:bg-slate-800 rounded-xl animate-pulse" />
+        <div className="h-96 bg-slate-100 dark:bg-slate-800 animate-pulse" />
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-          {/* Sector Navigation Sidebar / Tab buttons */}
-          <div className="lg:col-span-1 space-y-2">
-            <h2 className="text-xs uppercase tracking-wider font-mono text-slate-500 dark:text-slate-400 font-semibold mb-3">
-              Sector Profiles
-            </h2>
-
+        <div className="grid grid-cols-1 gap-8">
+          <div role="tablist" aria-label="Sectors" className="flex flex-wrap gap-x-8 gap-y-2 border-b border-slate-200 dark:border-slate-800">
             {sectors.map((sec) => (
               <button
                 key={sec.id}
+                role="tab"
+                aria-selected={sec.id === activeSectorId}
                 onClick={() => setActiveSectorId(sec.id)}
-                className={`w-full text-left p-3.5 rounded-lg border transition-all flex items-center justify-between ${
+                className={`flex items-center gap-2 pb-3 -mb-px border-b-2 text-base font-semibold transition-colors ${
                   sec.id === activeSectorId
-                    ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 border-slate-900 dark:border-slate-100 font-semibold shadow-xs'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
+                    ? 'border-bronze text-slate-950 dark:text-white'
+                    : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white'
                 }`}
               >
-                <div className="flex items-center gap-3">
-                  <span className={sec.id === activeSectorId ? 'text-emerald-400 dark:text-emerald-700' : 'text-slate-400'}>
-                    {getSectorIcon(sec.id)}
-                  </span>
-                  <div>
-                    <div className="text-sm font-sans">{sec.name}</div>
-                    <div className="text-xs font-mono opacity-80">{sec.gdpSharePercent !== null ? `${sec.gdpSharePercent}% of GDP` : 'GDP share to be verified'}</div>
-                  </div>
-                </div>
+                {getSectorIcon(sec.id)}
+                <span>{sec.name}</span>
               </button>
             ))}
-
-            {/* Note on data integrity */}
-            <div className="pt-6 border-t border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-500 dark:text-slate-400 space-y-1">
-              <div>Source: Stats SA GDP P0441</div>
-              <div>Frequency: Quarterly / Annual</div>
-              <div>Attribution: Licensed official gazettes</div>
-            </div>
           </div>
 
-          {/* Active Sector Content Area */}
-          <div className="lg:col-span-3 space-y-8">
+          <div className="col-span-1 space-y-8">
             {activeSector && (
               <>
-                {/* Sector Header Card */}
-                <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 sm:p-8 shadow-xs">
-                  <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 pb-6 border-b border-slate-100 dark:border-slate-800">
-                    <div>
-                      <div className="text-xs font-mono text-emerald-800 dark:text-emerald-400 uppercase tracking-wider mb-1">
-                        Sector Deep Dive
-                      </div>
-                      <h2 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900 dark:text-slate-100">
-                        {activeSector.name}
-                      </h2>
-                    </div>
-
-                    <div className="flex items-center gap-4 text-right">
-                      <div className="bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 rounded-lg p-3">
-                        <div className="text-xs font-mono text-slate-500">Share of National GDP</div>
-                        <div className="text-2xl font-mono font-bold text-emerald-700 dark:text-emerald-400">
-                          {activeSector.gdpSharePercent !== null ? `${activeSector.gdpSharePercent}%` : 'To be verified'}
-                        </div>
-                      </div>
-
-                      <div className="bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 rounded-lg p-3 text-left">
-                        <div className="text-xs font-mono text-slate-500">Employment Scale</div>
-                        <div className="text-xs font-mono font-semibold text-slate-900 dark:text-slate-200 mt-1">
-                          {activeSector.formalEmployment}
-                        </div>
-                      </div>
-                    </div>
+                {/* Sector summary */}
+                <div className="grid lg:grid-cols-12 gap-8">
+                  <div className="lg:col-span-7">
+                    <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-slate-950 dark:text-white">{activeSector.name}</h2>
+                    <p className="mt-4 font-serif text-xl leading-relaxed text-slate-700 dark:text-slate-300">{activeSector.headlineSummary}</p>
+                    <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">Source: <a href={activeSector.gdpSourceUrl} target="_blank" rel="noopener noreferrer" className="underline">{activeSector.gdpSource}</a> · Period {activeSector.lastPeriod} · Retrieved {activeSector.retrievalDate}</p>
                   </div>
-
-                  <p className="mt-6 text-base text-slate-700 dark:text-slate-300 font-sans leading-relaxed">
-                    {activeSector.headlineSummary}
-                  </p>
+                  <dl className="lg:col-span-5 grid grid-cols-2 gap-6 border-t-2 border-slate-900 dark:border-slate-200 pt-4 self-start">
+                    <div>
+                      <dt className="text-sm text-slate-500 dark:text-slate-400">Share of national GDP</dt>
+                      <dd className="mt-1 font-serif text-3xl font-semibold text-slate-950 dark:text-white">{activeSector.gdpSharePercent !== null ? `${activeSector.gdpSharePercent}%` : 'To be verified'}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-sm text-slate-500 dark:text-slate-400">Formal employment</dt>
+                      <dd className="mt-1 text-base font-semibold text-slate-900 dark:text-white">{activeSector.formalEmployment}</dd>
+                    </div>
+                  </dl>
                 </div>
 
                 {/* Key Regulators & Governing Statutes Grid */}
@@ -233,6 +196,7 @@ export const SectorsPage: React.FC = () => {
           </div>
         </div>
       )}
-    </div>
+      </div>
+    </>
   );
 };

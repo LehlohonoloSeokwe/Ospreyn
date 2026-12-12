@@ -23,6 +23,8 @@ import { DefinitionNote } from '../components/DefinitionNote';
 import { QualityBadge } from '../components/QualityBadge';
 import { formatNumber } from '../utils/formatters';
 import { ANALYSES } from '../content/analyses';
+import { PageHero } from '../components/PageHero';
+import { INDICATOR_PHOTO } from '../content/photos';
 
 
 const ALL_INDICATORS_NAV = [
@@ -71,36 +73,50 @@ export const IndicatorDetailPage: React.FC = () => {
     sources: [],
   };
 
-  return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-      {/* Breadcrumb Navigation */}
-      <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs font-mono text-slate-500 dark:text-slate-400">
-        <Link to="/" className="hover:text-slate-900 dark:hover:text-slate-100 flex items-center gap-1">
-          <ArrowLeft size={13} />
-          <span>Overview</span>
-        </Link>
-        <ChevronRight size={13} className="text-slate-400" />
-        <span className="text-slate-700 dark:text-slate-200 font-semibold">{indicator?.shortName || id.toUpperCase()}</span>
-      </nav>
+  const navName = ALL_INDICATORS_NAV.find((i) => i.id === id)?.name ?? id.toUpperCase();
 
-      {/* Horizontal Indicator Switcher Tabs */}
-      <div className="mb-8 overflow-x-auto pb-2 border-b border-slate-200 dark:border-slate-800">
-        <div className="flex items-center gap-2 min-w-max">
+  return (
+    <>
+      <PageHero
+        slot={INDICATOR_PHOTO[id] ?? 'johannesburg-skyline'}
+        eyebrow="Economic indicators"
+        title={indicator?.indicatorName ?? navName}
+        intro={indicator ? `${indicator.unit} · ${indicator.frequency} · last verified period ${indicator.lastPeriod}` : undefined}
+      >
+        {indicator && (
+          <div className="flex flex-wrap items-end gap-x-10 gap-y-4">
+            <div>
+              <p className="font-serif text-6xl sm:text-7xl font-semibold tabular-nums leading-none">
+                {formatNumber(indicator.latestValue, 2)}
+                <span className="text-2xl text-slate-300 ml-2 font-normal">{indicator.unit}</span>
+              </p>
+              <p className="mt-3 text-sm text-slate-300">
+                Previous period {formatNumber(indicator.previousValue, 2)} {indicator.unit} ({indicator.changeAbsolute > 0 ? '+' : ''}{indicator.changeAbsolute})
+              </p>
+            </div>
+            <span className="inline-block bg-white px-2.5 py-1.5"><QualityBadge status={indicator.qualityStatus} size="sm" /></span>
+          </div>
+        )}
+      </PageHero>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 pb-4">
+      <nav aria-label="Indicators" className="mb-10 overflow-x-auto border-b border-slate-200 dark:border-slate-800">
+        <div className="flex items-center gap-8 min-w-max">
           {ALL_INDICATORS_NAV.map((item) => (
             <Link
               key={item.id}
               to={`/indicators/${item.id}`}
-              className={`px-3 py-1.5 text-xs font-mono rounded-md transition-colors ${
-                item.id === id
-                  ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 font-semibold'
-                  : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+              aria-current={item.id === id ? 'page' : undefined}
+              className={`pb-3 -mb-px border-b-2 text-sm font-semibold transition-colors ${
+                item.id === id ? 'border-bronze text-slate-950 dark:text-white' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white'
               }`}
             >
               {item.name}
             </Link>
           ))}
+          <Link to="/compare" className="pb-3 -mb-px border-b-2 border-transparent text-sm font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white">Compare two indicators</Link>
         </div>
-      </div>
+      </nav>
 
       {loading ? (
         <div className="space-y-6">
@@ -117,45 +133,6 @@ export const IndicatorDetailPage: React.FC = () => {
         </div>
       ) : (
         <>
-          {/* Header Title & Key Metric Row */}
-          <section className="mb-8">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-slate-200 dark:border-slate-800">
-              <div>
-                <div className="flex items-center gap-3 mb-2">
-                  <span className="text-xs font-mono text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-                    Official Time Series #{indicator.seriesCode || indicator.id}
-                  </span>
-                  <QualityBadge status={indicator.qualityStatus} size="sm" />
-                </div>
-
-                <h1 className="text-3xl sm:text-4xl font-serif font-bold text-slate-900 dark:text-slate-100 tracking-tight">
-                  {indicator.indicatorName}
-                </h1>
-                <p className="text-sm text-slate-600 dark:text-slate-400 font-mono mt-1">
-                  Unit: {indicator.unit} · Frequency: {indicator.frequency} · Last Verified Period: {indicator.lastPeriod}
-                </p>
-              </div>
-
-              {/* Latest Figure Capsule */}
-              <div className="shrink-0 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-4 text-right">
-                <div className="text-xs font-mono text-slate-500 dark:text-slate-400">Latest Recorded Value</div>
-                <div className="text-3xl sm:text-4xl font-mono font-bold text-slate-900 dark:text-slate-100 tabular-nums">
-                  {formatNumber(indicator.latestValue, 2)}
-                  <span className="text-lg font-sans text-slate-500 dark:text-slate-400 ml-1 font-normal">
-                    {indicator.unit}
-                  </span>
-                </div>
-                <div className="text-xs font-mono text-slate-600 dark:text-slate-400 mt-1">
-                  Prior Period: {formatNumber(indicator.previousValue, 2)} {indicator.unit} (
-                  <span className={indicator.changeAbsolute > 0 ? 'text-emerald-700 dark:text-emerald-400 font-semibold' : 'text-rose-700 dark:text-rose-400 font-semibold'}>
-                    {indicator.changeAbsolute > 0 ? '+' : ''}{indicator.changeAbsolute}
-                  </span>
-                  )
-                </div>
-              </div>
-            </div>
-          </section>
-
           {/* Interactive Chart Graphic */}
           <IndicatorChart indicator={indicator} defaultTimeRange="10Y" />
 
@@ -299,6 +276,7 @@ export const IndicatorDetailPage: React.FC = () => {
           </section>
         </>
       )}
-    </div>
+      </div>
+    </>
   );
 };

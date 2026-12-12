@@ -7,27 +7,29 @@ import React, { useState } from 'react';
 import { Mail, ShieldCheck, Database, Scale, BookOpen, AlertCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { SITE } from '../content/site';
+import { PageHero } from '../components/PageHero';
 
 export const AboutPage: React.FC = () => {
   const [photoFailed, setPhotoFailed] = useState(false);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-      {/* Hero Section */}
-      <div className="mb-12 max-w-3xl">
-        <div className="flex items-center gap-2 text-xs font-mono text-emerald-800 dark:text-emerald-400 font-semibold uppercase tracking-wider mb-2">
-          <BookOpen size={15} />
-          <span>Methodology & Standards</span>
+    <>
+      <PageHero slot="johannesburg-skyline" eyebrow="About Ospreyn" title={SITE.aboutTitle} intro={SITE.aboutIntro} />
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-14 pb-4">
+      <section className="mb-16 grid md:grid-cols-3 gap-10 border-t-2 border-bronze pt-6" aria-label="Editorial purpose">
+        <div>
+          <h2 className="font-serif text-2xl font-semibold text-slate-950 dark:text-white">Research focus</h2>
+          <p className="mt-3 text-slate-600 dark:text-slate-300 leading-relaxed">South African economic developments, public finance, monetary policy and the regulation of the financial sector.</p>
         </div>
-
-        <h1 className="text-3xl sm:text-4xl font-serif font-bold text-slate-900 dark:text-slate-100 tracking-tight">
-          {SITE.aboutTitle}
-        </h1>
-
-        <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 font-sans leading-relaxed">
-          {SITE.aboutIntro}
-        </p>
-      </div>
+        <div>
+          <h2 className="font-serif text-2xl font-semibold text-slate-950 dark:text-white">Editorial purpose</h2>
+          <p className="mt-3 text-slate-600 dark:text-slate-300 leading-relaxed">To give readers the data and the written analysis side by side, kept clearly apart, so each can be checked on its own.</p>
+        </div>
+        <div>
+          <h2 className="font-serif text-2xl font-semibold text-slate-950 dark:text-white">Accountability</h2>
+          <p className="mt-3 text-slate-600 dark:text-slate-300 leading-relaxed">Every figure links to its source. Errors are published in the <Link to="/corrections" className="underline">corrections register</Link> and checked in the <Link to="/verify" className="underline">verification register</Link>.</p>
+        </div>
+      </section>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
         {/* Left Column: About card */}
@@ -237,5 +239,6 @@ export const AboutPage: React.FC = () => {
         </div>
       </div>
     </div>
+    </>
   );
 };

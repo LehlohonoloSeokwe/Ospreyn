@@ -182,14 +182,14 @@ export const IndicatorChart: React.FC<IndicatorChartProps> = ({
               dataKey="period"
               tickLine={false}
               axisLine={{ stroke: '#94a3b8', strokeWidth: 1 }}
-              tick={{ fill: '#64748b', fontSize: 11, fontFamily: 'monospace' }}
+              tick={{ fill: '#64748b', fontSize: 11, fontFamily: 'Public Sans Variable, sans-serif' }}
               dy={6}
             />
             <YAxis
               domain={[minVal, maxVal]}
               tickLine={false}
               axisLine={false}
-              tick={{ fill: '#64748b', fontSize: 11, fontFamily: 'monospace' }}
+              tick={{ fill: '#64748b', fontSize: 11, fontFamily: 'Public Sans Variable, sans-serif' }}
               tickFormatter={(v) => formatNumber(v, indicator.unit === '%' ? 1 : 0)}
               dx={-4}
             />
@@ -225,7 +225,7 @@ export const IndicatorChart: React.FC<IndicatorChartProps> = ({
               <ReferenceLine y={0} stroke="#94a3b8" strokeDasharray="4 4" label={{ value: '0.0% Growth', fill: '#94a3b8', fontSize: 10, position: 'right' }} />
             )}
             {indicator.id === 'inflation' && (
-              <ReferenceLine y={3} stroke="#059669" strokeDasharray="4 4" label={{ value: '3% SARB target (from Nov 2025)', fill: '#059669', fontSize: 10, position: 'right' }} />
+              <ReferenceLine y={3} stroke="#1d4580" strokeDasharray="4 4" label={{ value: '3% SARB target (from Nov 2025)', fill: '#1d4580', fontSize: 10, position: 'right' }} />
             )}
 
             {/* Event Reference Lines */}
@@ -234,7 +234,7 @@ export const IndicatorChart: React.FC<IndicatorChartProps> = ({
                 <ReferenceLine
                   key={anno.period}
                   x={anno.period}
-                  stroke="#f59e0b"
+                  stroke="#b08a4a"
                   strokeDasharray="2 2"
                   strokeWidth={1}
                 />
@@ -245,10 +245,10 @@ export const IndicatorChart: React.FC<IndicatorChartProps> = ({
               type="monotone"
               dataKey="value"
               name={indicator.shortName}
-              stroke="#047857"
+              stroke="#1d4580"
               strokeWidth={2.5}
-              dot={{ r: 3.5, fill: '#047857', strokeWidth: 1, stroke: '#ffffff' }}
-              activeDot={{ r: 6, fill: '#10b981', stroke: '#0f172a', strokeWidth: 2 }}
+              dot={{ r: 3.5, fill: '#1d4580', strokeWidth: 1, stroke: '#ffffff' }}
+              activeDot={{ r: 6, fill: '#3d6db3', stroke: '#0f172a', strokeWidth: 2 }}
             />
 
             {/* Moving Average Line if enabled */}

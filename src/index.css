@@ -1,32 +1,103 @@
 @import "tailwindcss";
+@import "@fontsource-variable/source-serif-4/index.css";
+@import "@fontsource-variable/source-serif-4/wght-italic.css";
+@import "@fontsource-variable/public-sans/index.css";
 
 /* Tailwind v4 uses the OS setting for dark: by default. This makes dark: follow the .dark class that the toggle sets. */
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-serif: 'Newsreader', Georgia, Cambria, 'Times New Roman', serif;
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-serif: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, Cambria, 'Times New Roman', serif;
+  --font-sans: 'Public Sans Variable', 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  /* The old dashboard used a monospace face for every label. Labels now use the sans face. */
+  --font-mono: 'Public Sans Variable', 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Institutional palette. "slate" is now navy-tinted ink on warm paper, so every existing page inherits it. */
+  --color-slate-50: #f8f6f1;
+  --color-slate-100: #f0ede6;
+  --color-slate-200: #e2ded4;
+  --color-slate-300: #ccc8bd;
+  --color-slate-400: #8e93a0;
+  --color-slate-500: #646b7a;
+  --color-slate-600: #4a5262;
+  --color-slate-700: #343c4c;
+  --color-slate-800: #1c2640;
+  --color-slate-900: #0f1a33;
+  --color-slate-950: #08112a;
+
+  /* "emerald" was the old brand accent. It is now institutional blue. */
+  --color-emerald-50: #eef3fa;
+  --color-emerald-100: #dbe6f4;
+  --color-emerald-200: #b9cde8;
+  --color-emerald-300: #8fadd6;
+  --color-emerald-400: #8fb4ea;
+  --color-emerald-500: #3d6db3;
+  --color-emerald-600: #2a5698;
+  --color-emerald-700: #1d4580;
+  --color-emerald-800: #16376a;
+  --color-emerald-900: #112b54;
+  --color-emerald-950: #0b1d3b;
+
+  /* "amber" becomes bronze. */
+  --color-amber-50: #faf4e8;
+  --color-amber-100: #f2e4c4;
+  --color-amber-400: #d4a95c;
+  --color-amber-500: #b8863a;
+  --color-amber-600: #946420;
+  --color-amber-700: #7a501a;
+
+  --color-navy: #0b1d3b;
+  --color-midnight: #08112a;
+  --color-bronze: #b08a4a;
+  --color-paper: #f8f6f1;
+
+  /* Flat, institutional corners and no soft SaaS shadows. */
+  --radius-xs: 0px;
+  --radius-sm: 1px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 3px;
+  --radius-2xl: 3px;
+  --shadow-xs: none;
+  --shadow-sm: none;
 }
 
 @layer base {
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   body {
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    font-family: var(--font-sans);
+    font-feature-settings: "tnum" 1;
+    -webkit-font-smoothing: antialiased;
   }
+  h1, h2, h3, h4 { text-wrap: balance; }
+  :focus-visible { outline: 2px solid var(--color-bronze); outline-offset: 2px; }
 }
 
+/* Long-form reading typography for articles */
+.article-body { font-family: var(--font-serif); font-size: 1.1875rem; line-height: 1.75; color: var(--color-slate-800); }
+.dark .article-body { color: #dfe3ec; }
+.article-body > * + * { margin-top: 1.35em; }
+.article-body h2 { font-size: 1.65rem; line-height: 1.25; font-weight: 600; margin-top: 2.2em; color: var(--color-slate-950); letter-spacing: -0.01em; }
+.dark .article-body h2 { color: #fff; }
+.article-body h3 { font-size: 1.3rem; font-weight: 600; margin-top: 1.8em; color: var(--color-slate-900); }
+.dark .article-body h3 { color: #f1f3f8; }
+.article-body ul, .article-body ol { padding-left: 1.4rem; }
+.article-body ul { list-style: disc; }
+.article-body ol { list-style: decimal; }
+.article-body li + li { margin-top: 0.5em; }
+.article-body a { color: var(--color-emerald-700); text-decoration: underline; text-underline-offset: 3px; }
+.dark .article-body a { color: var(--color-emerald-400); }
+.article-body blockquote { border-left: 3px solid var(--color-bronze); padding-left: 1.25rem; font-style: italic; font-size: 1.3rem; line-height: 1.55; color: var(--color-slate-900); }
+.dark .article-body blockquote { color: #fff; }
+.article-body strong { font-weight: 650; color: var(--color-slate-950); }
+.dark .article-body strong { color: #fff; }
+.article-body table { width: 100%; font-family: var(--font-sans); font-size: 0.9rem; border-collapse: collapse; }
+.article-body th, .article-body td { text-align: left; padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--color-slate-200); }
+.dark .article-body th, .dark .article-body td { border-color: var(--color-slate-800); }
+
 /* Custom scrollbars for data tables and panels */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: rgba(100, 116, 139, 0.25);
-  border-radius: 3px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(100, 116, 139, 0.45);
-}
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.25); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.45); }

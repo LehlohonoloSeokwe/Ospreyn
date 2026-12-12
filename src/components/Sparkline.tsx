@@ -15,7 +15,7 @@ interface SparklineProps {
 
 export const Sparkline: React.FC<SparklineProps> = ({
   data,
-  color = '#047857',
+  color = '#1d4580',
   width = 120,
   height = 36,
   className = '',

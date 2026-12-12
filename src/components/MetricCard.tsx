@@ -33,119 +33,91 @@ interface MetricCardProps {
   metric: MetricCardData;
 }
 
+/** One headline figure, set like a statistic in a printed economic review rather than a dashboard tile. */
 export const MetricCard: React.FC<MetricCardProps> = ({ metric }) => {
   const isPositiveDelta = metric.changeAbsolute > 0;
   const isNegativeDelta = metric.changeAbsolute < 0;
   const isZeroDelta = metric.changeAbsolute === 0;
 
-  // Determine semantic color based on economic direction favorable
-  // e.g. GDP going UP is positive; Inflation or Debt going DOWN is positive.
   let isFavorable = false;
-  if (metric.directionFavorable === 'up') {
-    isFavorable = isPositiveDelta;
-  } else if (metric.directionFavorable === 'down') {
-    isFavorable = isNegativeDelta;
-  }
+  if (metric.directionFavorable === 'up') isFavorable = isPositiveDelta;
+  else if (metric.directionFavorable === 'down') isFavorable = isNegativeDelta;
 
   const deltaColorClass = isZeroDelta
     ? 'text-slate-600 dark:text-slate-400'
     : isFavorable
     ? 'text-emerald-700 dark:text-emerald-400'
     : 'text-rose-700 dark:text-rose-400';
+  const sparklineColor = isZeroDelta ? '#64748b' : isFavorable ? '#2a5698' : '#be123c';
 
-  const sparklineColor = isZeroDelta
-    ? '#64748b'
-    : isFavorable
-    ? '#059669'
-    : '#e11d48';
-
-  // Format headline number
   let displayValue = formatNumber(metric.latestValue, metric.unit === '%' || metric.unit.includes('ZAR') ? 2 : 1);
-  if (metric.unit.includes('ZAR')) {
-    displayValue = `R ${displayValue}`;
-  } else if (metric.unit === '%') {
-    displayValue = `${displayValue}%`;
-  }
+  if (metric.unit.includes('ZAR')) displayValue = `R ${displayValue}`;
+  else if (metric.unit === '%') displayValue = `${displayValue}%`;
 
   const deltaText = `${isPositiveDelta ? '+' : ''}${formatNumber(metric.changeAbsolute, 2)} (${isPositiveDelta ? '+' : ''}${formatNumber(metric.changePercentage, 1)}%)`;
 
   return (
-    <div className="group relative bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-lg p-5 hover:border-slate-300 dark:hover:border-slate-700 transition-all duration-150 flex flex-col justify-between">
-      {/* Top Header Row */}
+    <div className="group flex flex-col justify-between border-t-2 border-slate-900 dark:border-slate-200 pt-4 bg-transparent">
       <div>
-        <div className="flex items-start justify-between gap-3 mb-2">
-          <Link
-            to={`/indicators/${metric.id}`}
-            className="text-xs uppercase tracking-wider font-mono text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition-colors"
-          >
+        <div className="flex items-start justify-between gap-3">
+          <Link to={`/indicators/${metric.id}`} className="font-serif text-lg font-semibold text-slate-900 dark:text-slate-100 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors">
             {metric.shortName}
           </Link>
           <QualityBadge status={metric.qualityStatus} size="sm" />
         </div>
 
-        {/* Primary Metric Number & Sparkline */}
-        <div className="flex items-baseline justify-between gap-4 mt-1 mb-3">
+        <div className="flex items-end justify-between gap-4 mt-3">
           <div>
-            <span className="text-3xl font-mono font-bold tracking-tight text-slate-900 dark:text-slate-100 tabular-nums">
+            <span className="font-serif text-5xl font-semibold tracking-tight text-slate-950 dark:text-white tabular-nums leading-none">
               {displayValue}
             </span>
-            <span className="block text-xs text-slate-500 dark:text-slate-400 mt-0.5 font-mono">
-              Period: {metric.lastPeriod} · Unit: {metric.unit}
+            <span className="block text-xs text-slate-500 dark:text-slate-400 mt-2">
+              {metric.lastPeriod} · {metric.unit}
             </span>
           </div>
-
-          <div className="shrink-0 pt-1" title="Recent historical trajectory">
-            <Sparkline data={metric.sparkline} color={sparklineColor} width={96} height={32} />
+          <div className="shrink-0 pb-1" title="Recent historical trajectory">
+            <Sparkline data={metric.sparkline} color={sparklineColor} width={96} height={36} />
           </div>
         </div>
 
-        {/* Delta with explicit textual direction */}
-        <div className="flex items-center gap-1.5 text-xs font-mono font-medium mb-4">
+        <div className="mt-3 text-sm font-medium">
           {isPositiveDelta && (
             <span className={`inline-flex items-center gap-1 ${deltaColorClass}`}>
               <ArrowUpRight size={15} aria-hidden="true" />
-              <span>Higher vs prev period</span>
-              <span className="text-slate-400 dark:text-slate-600 font-normal">·</span>
-              <span className="tabular-nums">{deltaText}</span>
+              <span>Higher than previous period</span>
+              <span className="tabular-nums font-normal text-slate-500 dark:text-slate-400">{deltaText}</span>
             </span>
           )}
           {isNegativeDelta && (
             <span className={`inline-flex items-center gap-1 ${deltaColorClass}`}>
               <ArrowDownRight size={15} aria-hidden="true" />
-              <span>Lower vs prev period</span>
-              <span className="text-slate-400 dark:text-slate-600 font-normal">·</span>
-              <span className="tabular-nums">{deltaText}</span>
+              <span>Lower than previous period</span>
+              <span className="tabular-nums font-normal text-slate-500 dark:text-slate-400">{deltaText}</span>
             </span>
           )}
           {isZeroDelta && (
             <span className="inline-flex items-center gap-1 text-slate-600 dark:text-slate-400">
               <Minus size={14} aria-hidden="true" />
               <span>Unchanged</span>
-              <span className="text-slate-400 dark:text-slate-600 font-normal">·</span>
-              <span className="tabular-nums">0.00 (0.0%)</span>
+              <span className="tabular-nums font-normal text-slate-500">0.00 (0.0%)</span>
             </span>
           )}
         </div>
       </div>
 
-      {/* Footer Attribution Line */}
-      <div className="pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 font-mono">
+      <div className="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
         <a
           href={metric.sourceUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="truncate max-w-[200px] hover:text-slate-900 dark:hover:text-slate-200 transition-colors inline-flex items-center gap-1"
+          className="truncate hover:text-slate-900 dark:hover:text-slate-200 transition-colors inline-flex items-center gap-1"
           title={`Source: ${metric.sourceName}`}
         >
-          <span>{metric.sourceName}</span>
-          <ExternalLink size={10} className="shrink-0 text-slate-400" />
+          <span className="truncate">{metric.sourceName}</span>
+          <ExternalLink size={10} className="shrink-0" />
         </a>
-
-        <Link
-          to={`/indicators/${metric.id}`}
-          className="text-emerald-700 dark:text-emerald-400 hover:underline font-sans font-medium shrink-0 ml-2"
-        >
-          Analysis →
+        <Link to={`/indicators/${metric.id}`} className="text-emerald-700 dark:text-emerald-400 hover:underline font-semibold shrink-0">
+          Full series
         </Link>
       </div>
     </div>

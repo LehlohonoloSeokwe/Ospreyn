@@ -14,9 +14,12 @@
     "prepare:site": "tsx scripts/apply-manual.ts && tsx scripts/build-rss.ts && node scripts/copy-cms.mjs",
     "prebuild": "npm run prepare:site",
     "predev": "npm run prepare:site",
-    "rates:snapshot": "tsx scripts/snapshot-rates.ts"
+    "rates:snapshot": "tsx scripts/snapshot-rates.ts",
+    "photos:build": "node scripts/build-photos.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/public-sans": "^5.3.0",
+    "@fontsource-variable/source-serif-4": "^5.3.1",
     "@tailwindcss/vite": "^4.3.3",
     "@vitejs/plugin-react": "^6.1.1",
     "lucide-react": "^0.546.0",
@@ -33,6 +36,7 @@
     "@types/node": "^22.14.0",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.3",
     "tsx": "^4.21.0",
     "typescript": "^7.0.2"

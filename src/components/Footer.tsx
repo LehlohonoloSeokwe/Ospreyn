@@ -5,132 +5,102 @@
 
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Mail, FileText, ShieldCheck, Lock, Rss } from 'lucide-react';
+import { Mail } from 'lucide-react';
 import { SITE } from '../content/site';
+import { Wordmark } from './Logo';
 
-export const Footer: React.FC = () => {
-  return (
-    <footer className="mt-16 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 transition-colors">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
-          {/* Brand column */}
-          <div className="md:col-span-2">
-            <Link
-              to="/"
-              className="text-lg font-serif font-bold text-slate-900 dark:text-slate-100 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors"
-            >
-              {SITE.name}
-            </Link>
-            <p className="mt-2 text-sm text-slate-600 dark:text-slate-400 max-w-md leading-relaxed">
-              {SITE.footerBlurb}
-            </p>
+const COLS: { title: string; links: { to: string; label: string; external?: boolean }[] }[] = [
+  {
+    title: 'Research & analysis',
+    links: [
+      { to: '/briefs', label: 'Latest analysis' },
+      { to: '/economy', label: 'State of the economy' },
+      { to: '/sectors', label: 'Sector coverage' },
+      { to: '/compare', label: 'Compare indicators' },
+    ],
+  },
+  {
+    title: 'Economic indicators',
+    links: [
+      { to: '/indicators/gdp', label: 'Real GDP growth' },
+      { to: '/indicators/inflation', label: 'CPI inflation' },
+      { to: '/indicators/interest-rates', label: 'Repo rate' },
+      { to: '/indicators/unemployment', label: 'Unemployment' },
+      { to: '/indicators/rand', label: 'Rand exchange rate' },
+      { to: '/indicators/debt', label: 'Government debt' },
+    ],
+  },
+  {
+    title: 'Publications',
+    links: [
+      { to: '/publications', label: 'Publications library' },
+      { to: '/publications#glossary', label: 'Glossary' },
+      { to: '/calendar', label: 'Economic calendar' },
+      { to: '/feed', label: 'RSS feed' },
+    ],
+  },
+  {
+    title: 'About & standards',
+    links: [
+      { to: '/about', label: 'About Ospreyn' },
+      { to: '/corrections', label: 'Corrections register' },
+      { to: '/verify', label: 'Verification register' },
+      { to: '/admin/', label: 'Editorial sign-in', external: true },
+    ],
+  },
+];
 
-            {SITE.contactEmail && (
-              <div className="mt-4 flex items-center gap-4 text-xs font-mono text-slate-500 dark:text-slate-400">
-                <a
-                  href={`mailto:${SITE.contactEmail}`}
-                  className="inline-flex items-center gap-1.5 hover:text-slate-900 dark:hover:text-slate-200 transition-colors"
-                >
-                  <Mail size={14} />
-                  <span>{SITE.contactEmail}</span>
-                </a>
-              </div>
-            )}
-          </div>
-
-
-          {/* Core Navigation links */}
-          <div>
-            <h4 className="text-xs uppercase tracking-wider font-mono text-slate-900 dark:text-slate-200 font-semibold mb-3">
-              Sections
-            </h4>
-            <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-400">
-              <li>
-                <Link to="/" className="hover:text-slate-900 dark:hover:text-slate-200 transition-colors">
-                  State of the Economy
-                </Link>
-              </li>
-              <li>
-                <Link to="/indicators/gdp" className="hover:text-slate-900 dark:hover:text-slate-200 transition-colors">
-                  Indicator Deep Dives
-                </Link>
-              </li>
-              <li>
-                <Link to="/compare" className="hover:text-slate-900 dark:hover:text-slate-200 transition-colors">
-                  Dual-Axis Comparison
-                </Link>
-              </li>
-              <li>
-                <Link to="/sectors" className="hover:text-slate-900 dark:hover:text-slate-200 transition-colors">
-                  Sector Profiles & Regulators
-                </Link>
-              </li>
-              <li>
-                <Link to="/calendar" className="hover:text-slate-900 dark:hover:text-slate-200 transition-colors">
-                  Policy & Statistical Calendar
-                </Link>
-              </li>
-              <li>
-                <Link to="/briefs" className="hover:text-slate-900 dark:hover:text-slate-200 transition-colors">
-                  Policy Research Briefs
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Transparency & Integrity */}
-          <div>
-            <h4 className="text-xs uppercase tracking-wider font-mono text-slate-900 dark:text-slate-200 font-semibold mb-3">
-              Integrity & Standards
-            </h4>
-            <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-400">
-              <li>
-                <Link to="/about" className="hover:text-slate-900 dark:hover:text-slate-200 transition-colors flex items-center gap-1.5">
-                  <FileText size={13} />
-                  <span>Methodology & Sources</span>
-                </Link>
-              </li>
-              <li>
-                <Link to="/verify" className="hover:text-slate-900 dark:hover:text-slate-200 transition-colors flex items-center gap-1.5">
-                  <ShieldCheck size={13} />
-                  <span>VERIFY.md Register</span>
-                </Link>
-              </li>
-              <li>
-                <Link to="/corrections" className="hover:text-slate-900 dark:hover:text-slate-200 transition-colors flex items-center gap-1.5">
-                  <FileText size={13} />
-                  <span>Corrections & Methods</span>
-                </Link>
-              </li>
-              <li>
-                <Link to="/feed" className="hover:text-slate-900 dark:hover:text-slate-200 transition-colors flex items-center gap-1.5">
-                  <Rss size={13} />
-                  <span>RSS feed</span>
-                </Link>
-              </li>
-              <li>
-                <a href="/admin/" className="hover:text-slate-900 dark:hover:text-slate-200 transition-colors flex items-center gap-1.5">
-                  <Lock size={13} />
-                  <span>Admin</span>
-                </a>
-              </li>
-              <li className="pt-2 text-xs font-mono text-slate-500 dark:text-slate-400">
-                Data pipeline: World Bank API + Stats SA releases (P0141, P0211, P0441).
-              </li>
-            </ul>
-          </div>
+export const Footer: React.FC = () => (
+  <footer className="mt-24 bg-slate-950 text-slate-300">
+    <div className="h-1 bg-bronze" aria-hidden="true" />
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-10">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div className="lg:col-span-4">
+          <Link to="/" aria-label="Ospreyn home"><Wordmark inverted /></Link>
+          <p className="mt-5 text-sm leading-relaxed max-w-sm">
+            Ospreyn is an independent publication of economic research and policy analysis on South Africa. Every figure carries its source, and every correction is recorded in public.
+          </p>
+          {SITE.contactEmail ? (
+            <a href={`mailto:${SITE.contactEmail}`} className="mt-5 inline-flex items-center gap-2 text-sm text-white hover:text-amber-400 transition-colors">
+              <Mail size={15} />{SITE.contactEmail}
+            </a>
+          ) : (
+            <p className="mt-5 text-sm text-slate-400">Contact details are not published yet. <Link to="/corrections" className="underline hover:text-white">See how to report an error.</Link></p>
+          )}
         </div>
 
-        {/* Legal Disclaimer Box */}
-        <div className="pt-8 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono">
-          <p className="max-w-2xl leading-relaxed">
-            <strong className="text-slate-700 dark:text-slate-300 font-semibold">Disclaimer:</strong> {SITE.disclaimer}
-          </p>
-          <div className="shrink-0 text-slate-400">
-            © {new Date().getFullYear()} {SITE.name}
-          </div>
+        <div className="lg:col-span-8 grid grid-cols-2 md:grid-cols-4 gap-8">
+          {COLS.map((c) => (
+            <div key={c.title}>
+              <h2 className="font-serif text-base font-semibold text-white mb-4">{c.title}</h2>
+              <ul className="space-y-2.5 text-sm">
+                {c.links.map((l) => (
+                  <li key={l.label}>
+                    {l.external ? (
+                      <a href={l.to} className="hover:text-white transition-colors">{l.label}</a>
+                    ) : (
+                      <Link to={l.to} className="hover:text-white transition-colors">{l.label}</Link>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </div>
-    </footer>
-  );
-};
+
+      <div className="mt-12 pt-8 border-t border-white/10 grid gap-6 md:grid-cols-3 text-xs leading-relaxed text-slate-400">
+        <p className="md:col-span-2 max-w-3xl">
+          <strong className="text-slate-200 font-semibold">Disclaimer.</strong> {SITE.disclaimer}
+        </p>
+        <p className="md:text-right">
+          Data are drawn from the World Bank, the South African Reserve Bank, Statistics South Africa and National Treasury. Verify any figure against the primary source linked beside it.
+        </p>
+      </div>
+      <div className="mt-6 flex flex-col sm:flex-row sm:justify-between gap-2 text-xs text-slate-500">
+        <span>© {new Date().getFullYear()} Ospreyn. All rights reserved. Articles and analysis may not be republished without permission.</span>
+        <span>Original illustrations and logo © Ospreyn. Photography credits are listed in the asset attribution record.</span>
+      </div>
+    </div>
+  </footer>
+);

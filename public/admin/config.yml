@@ -40,8 +40,106 @@ collections:
           - { name: title, label: Title, widget: string }
           - { name: year, label: Year, widget: string }
           - { name: url, label: Link, widget: string }
+      - name: image
+        label: Article picture (optional)
+        widget: image
+        required: false
+        choose_url: false
+        hint: "Upload a JPG, PNG or WebP at least 1600 px wide and under 2 MB. Leave empty and the site picks a matching picture automatically."
+      - { name: imageAlt, label: Picture description (for screen readers), widget: string, required: false, hint: "One sentence describing what the picture shows." }
+      - { name: imageCredit, label: Picture credit, widget: string, required: false, hint: "For example: Jane Smith / Pexels. Shown on the picture." }
       - { name: draft, label: Draft (hidden from the site), widget: boolean, default: true }
       - { name: body, label: Article text, widget: markdown }
+
+  # ---------------------------------------------------------------- Site photos
+  # One upload box per photo position on the site. Every box is optional: leave it empty to keep the default illustration.
+  - name: photos
+    label: Site photos
+    files:
+      - name: photos
+        label: Photo library
+        file: content/photos.yml
+        fields:
+          - name: johannesburg-skyline
+            label: "Johannesburg skyline"
+            widget: object
+            collapsed: true
+            summary: "{{fields.image}}"
+            hint: "Shown on: Homepage banner, Economy page, About page, GDP indicator page."
+            fields: &photo_fields
+              - name: image
+                label: Photo
+                widget: image
+                required: false
+                choose_url: false
+                hint: "Upload a JPG, PNG or WebP at least 1600 px wide and under 2 MB. Landscape photos work best."
+              - { name: source, label: Where it came from, widget: select, required: false, options: [Pexels, Unsplash, Pixabay, Own photograph, Commissioned or licensed], hint: "Required. The photo only appears on the site once this is chosen." }
+              - { name: photographer, label: Photographer, widget: string, required: false }
+              - { name: pageUrl, label: "Link to the original photo page (not needed for your own photos)", widget: string, required: false }
+              - { name: alt, label: Description for screen readers, widget: string, required: false, hint: "One sentence describing what the photo shows." }
+          - name: cape-town-cbd
+            label: "Cape Town business district"
+            widget: object
+            collapsed: true
+            summary: "{{fields.image}}"
+            hint: "Shown on: Research and Analysis page banner, RSS page, Unemployment indicator page."
+            fields: *photo_fields
+          - name: port-container-terminal
+            label: "Port and container terminal"
+            widget: object
+            collapsed: true
+            summary: "{{fields.image}}"
+            hint: "Shown on: Homepage growth story tile, trade and logistics articles."
+            fields: *photo_fields
+          - name: mining-operations
+            label: "Mining and industry"
+            widget: object
+            collapsed: true
+            summary: "{{fields.image}}"
+            hint: "Shown on: Mining sector page and tile."
+            fields: *photo_fields
+          - name: banking-finance
+            label: "Banking and finance"
+            widget: object
+            collapsed: true
+            summary: "{{fields.image}}"
+            hint: "Shown on: Banking sector page and tile, Repo rate indicator, Corrections page, homepage rates tile."
+            fields: *photo_fields
+          - name: retail-street
+            label: "Retail and shopping"
+            widget: object
+            collapsed: true
+            summary: "{{fields.image}}"
+            hint: "Shown on: Retail sector page and tile, Inflation indicator page."
+            fields: *photo_fields
+          - name: ict-technology
+            label: "Technology and telecoms"
+            widget: object
+            collapsed: true
+            summary: "{{fields.image}}"
+            hint: "Shown on: ICT sector page and tile."
+            fields: *photo_fields
+          - name: energy-grid
+            label: "Energy and electricity"
+            widget: object
+            collapsed: true
+            summary: "{{fields.image}}"
+            hint: "Shown on: Not shown on a page yet; available for future use."
+            fields: *photo_fields
+          - name: government-institutions
+            label: "Government and public policy"
+            widget: object
+            collapsed: true
+            summary: "{{fields.image}}"
+            hint: "Shown on: Publications page, Verification page, Government debt indicator, homepage jobs/financial integrity tiles."
+            fields: *photo_fields
+          - name: markets-trading
+            label: "Financial markets"
+            widget: object
+            collapsed: true
+            summary: "{{fields.image}}"
+            hint: "Shown on: Economic calendar, Compare page, Rand indicator, rand articles."
+            fields: *photo_fields
 
   # ---------------------------------------------------------------- Indicator analysis
   - name: analysis

@@ -4,6 +4,7 @@
  */
 
 import React, { useEffect, useState } from 'react';
+import { PageHero } from '../components/PageHero';
 import { ShieldCheck, CheckCircle2, Clock, ExternalLink, RefreshCw } from 'lucide-react';
 import { QualityBadge } from '../components/QualityBadge';
 
@@ -39,21 +40,9 @@ export const VerifyRegistryPage: React.FC = () => {
   }, []);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-      <div className="mb-8 max-w-3xl">
-        <div className="flex items-center gap-2 text-xs font-mono text-emerald-800 dark:text-emerald-400 font-semibold uppercase tracking-wider mb-2">
-          <ShieldCheck size={14} />
-          <span>Audit Registry · Corresponds to /VERIFY.md</span>
-        </div>
-
-        <h1 className="text-3xl sm:text-4xl font-serif font-bold text-slate-900 dark:text-slate-100 tracking-tight">
-          Data Integrity & Verification Register
-        </h1>
-
-        <p className="mt-3 text-base text-slate-600 dark:text-slate-300 font-sans leading-relaxed">
-          In compliance with our absolute data integrity protocol, this register catalogues every primary quantitative metric, its official source series, retrieval timestamp, and verification status. No figures are estimated or synthetically filled.
-        </p>
-      </div>
+    <>
+      <PageHero slot="government-institutions" eyebrow="Verification" title="Verification register" intro="Every primary figure on the site, its official source series, retrieval date and verification status. Nothing is estimated or filled in." />
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 pb-4">
 
       {/* Overview Status Banner */}
       <div className="bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/80 rounded-xl p-5 mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-xs">
@@ -168,5 +157,6 @@ export const VerifyRegistryPage: React.FC = () => {
         </ol>
       </div>
     </div>
+    </>
   );
 };

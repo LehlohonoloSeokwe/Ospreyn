@@ -17,6 +17,10 @@ export interface Article {
   takeaways: string[];
   sources: ArticleSource[];
   draft: boolean;
+  /** Optional uploaded picture path (or a legacy photo slot id from content/photos.ts). */
+  image?: string;
+  imageAlt?: string;
+  imageCredit?: string;
   body: string;
 }
 
@@ -48,6 +52,9 @@ export function parseArticle(path: string, raw: string): Article {
         }))
       : [],
     draft: fm.draft === true,
+    image: fm.image ? String(fm.image) : undefined,
+    imageAlt: fm.imageAlt ? String(fm.imageAlt) : undefined,
+    imageCredit: fm.imageCredit ? String(fm.imageCredit) : undefined,
     body: (m ? m[2] : raw).trim(),
   };
 }
@@ -60,4 +67,21 @@ export const PUBLISHED_ARTICLES: Article[] = Object.entries(files)
 
 export function readMinutes(body: string): number {
   return Math.max(1, Math.round(body.split(/\s+/).filter(Boolean).length / 220));
+}
+
+export const articleUrl = (slug: string) => `/briefs/${encodeURIComponent(slug)}`;
+
+export const formatArticleDate = (d: Date) =>
+  d.toLocaleDateString('en-ZA', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+/** Topics are free text in the admin page. Short ones are used as written; long sentences get a category label. */
+export function shortTopic(topic: string): string {
+  const first = topic.split(/[;,]/)[0].trim();
+  if (first.length <= 40) return first;
+  const t = topic.toLowerCase();
+  if (/rand|currency|exchange/.test(t)) return 'Markets and currency';
+  if (/defence|sandf|budget|mtbps|treasury|fiscal|debt|rebas/.test(t)) return 'Public finance';
+  if (/fatf|aml|regulat|bank/.test(t)) return 'Financial regulation';
+  if (/transnet|freight|logistic|port/.test(t)) return 'Trade and logistics';
+  return 'Economy and policy';
 }

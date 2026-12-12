@@ -4,11 +4,23 @@
  */
 
 import React, { useState, useEffect } from 'react';
-import { NavLink, Link } from 'react-router-dom';
-import { Sun, Moon, Menu, X } from 'lucide-react';
-import { SITE } from '../content/site';
+import { NavLink, Link, useLocation } from 'react-router-dom';
+import { Sun, Moon, Menu, X, Rss } from 'lucide-react';
+import { Wordmark } from './Logo';
+
+const NAV_LINKS = [
+  { to: '/', label: 'Home', match: (p: string) => p === '/' },
+  { to: '/economy', label: 'Economy', match: (p: string) => p.startsWith('/economy') },
+  { to: '/indicators/gdp', label: 'Indicators', match: (p: string) => p.startsWith('/indicators') || p.startsWith('/compare') },
+  { to: '/sectors', label: 'Sectors', match: (p: string) => p.startsWith('/sectors') },
+  { to: '/briefs', label: 'Research & Analysis', match: (p: string) => p.startsWith('/briefs') },
+  { to: '/publications', label: 'Publications', match: (p: string) => p.startsWith('/publications') },
+  { to: '/calendar', label: 'Economic Calendar', match: (p: string) => p.startsWith('/calendar') },
+  { to: '/about', label: 'About Ospreyn', match: (p: string) => p.startsWith('/about') },
+];
 
 export const Navbar: React.FC = () => {
+  const { pathname } = useLocation();
   const [isDark, setIsDark] = useState<boolean>(() => {
     if (typeof window !== 'undefined') {
       const stored = localStorage.getItem('ospreyn-theme');
@@ -17,102 +29,108 @@ export const Navbar: React.FC = () => {
     }
     return false;
   });
-
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     const root = document.documentElement;
-    if (isDark) {
-      root.classList.add('dark');
-      localStorage.setItem('ospreyn-theme', 'dark');
-    } else {
-      root.classList.remove('dark');
-      localStorage.setItem('ospreyn-theme', 'light');
-    }
+    root.classList.toggle('dark', isDark);
+    localStorage.setItem('ospreyn-theme', isDark ? 'dark' : 'light');
   }, [isDark]);
 
-  const toggleTheme = () => setIsDark(!isDark);
+  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : '';
+    return () => { document.body.style.overflow = ''; };
+  }, [open]);
 
-  const navLinks = [
-    { to: '/', label: 'Overview' },
-    { to: '/indicators/gdp', label: 'Indicators' },
-    { to: '/compare', label: 'Compare' },
-    { to: '/sectors', label: 'Sectors' },
-    { to: '/calendar', label: 'Calendar' },
-    { to: '/briefs', label: 'Briefs' },
-    { to: '/about', label: 'About' },
-  ];
+  const today = new Date().toLocaleDateString('en-ZA', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 dark:bg-slate-950/95 backdrop-blur-xs border-b border-slate-200/80 dark:border-slate-800/80 transition-colors">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
-        {/* Zone 1: Single text element wordmark */}
-        <Link
-          to="/"
-          className="text-xl sm:text-2xl font-serif font-bold tracking-tight text-slate-900 dark:text-slate-100 whitespace-nowrap shrink-0 hover:text-emerald-800 dark:hover:text-emerald-400 transition-colors"
-        >
-          {SITE.name}
-        </Link>
-
-        {/* Zone 2: Clean single-line text navigation links */}
-        <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-400">
-          {navLinks.map((link) => (
-            <NavLink
-              key={link.to}
-              to={link.to}
-              className={({ isActive }) =>
-                `whitespace-nowrap shrink-0 transition-colors py-1 ${
-                  isActive
-                    ? 'text-slate-950 dark:text-slate-100 font-semibold border-b-2 border-emerald-600 dark:border-emerald-500'
-                    : 'hover:text-slate-900 dark:hover:text-slate-200'
-                }`
-              }
+    <header className="sticky top-0 z-40">
+      {/* Utility bar */}
+      <div className="bg-slate-950 text-slate-300 text-xs">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-4">
+          <span className="hidden sm:block truncate">{today}</span>
+          <span className="sm:hidden">Independent economic research</span>
+          <nav aria-label="Utility" className="flex items-center gap-5">
+            <Link to="/corrections" className="hover:text-white transition-colors hidden sm:inline">Corrections</Link>
+            <Link to="/verify" className="hover:text-white transition-colors hidden sm:inline">Verification</Link>
+            <Link to="/feed" className="hover:text-white transition-colors inline-flex items-center gap-1.5"><Rss size={12} />RSS</Link>
+            <button
+              onClick={() => setIsDark(!isDark)}
+              aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+              className="p-1 hover:text-white transition-colors"
             >
-              {link.label}
-            </NavLink>
-          ))}
-        </nav>
+              {isDark ? <Sun size={14} /> : <Moon size={14} />}
+            </button>
+          </nav>
+        </div>
+      </div>
 
-        {/* Zone 3: Theme switch & Mobile menu toggle */}
-        <div className="flex items-center gap-3 shrink-0">
-          <button
-            onClick={toggleTheme}
-            aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
-            className="p-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-          >
-            {isDark ? <Sun size={17} /> : <Moon size={17} />}
-          </button>
+      {/* Main bar */}
+      <div className="bg-white/95 dark:bg-slate-950/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-6">
+          <Link to="/" aria-label="Ospreyn home" className="shrink-0"><Wordmark /></Link>
 
-          {/* Mobile hamburger */}
+          <nav aria-label="Primary" className="hidden xl:flex items-center gap-6 text-[14px] font-medium">
+            {NAV_LINKS.map((l) => {
+              const active = l.match(pathname);
+              return (
+                <NavLink
+                  key={l.to}
+                  to={l.to}
+                  aria-current={active ? 'page' : undefined}
+                  className={`whitespace-nowrap py-1.5 border-b-2 transition-colors ${
+                    active
+                      ? 'text-slate-950 dark:text-white border-bronze'
+                      : 'text-slate-600 dark:text-slate-300 border-transparent hover:text-slate-950 dark:hover:text-white hover:border-slate-300 dark:hover:border-slate-600'
+                  }`}
+                >
+                  {l.label}
+                </NavLink>
+              );
+            })}
+          </nav>
+
           <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle navigation menu"
-            className="md:hidden p-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"
+            onClick={() => setOpen(!open)}
+            aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            className="xl:hidden p-2 -mr-2 text-slate-900 dark:text-white"
           >
-            {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+            {open ? <X size={26} /> : <Menu size={26} />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Drawer Menu */}
-      {mobileMenuOpen && (
-        <div className="md:hidden border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 pt-2 pb-4 space-y-1">
-          {navLinks.map((link) => (
-            <NavLink
-              key={link.to}
-              to={link.to}
-              onClick={() => setMobileMenuOpen(false)}
-              className={({ isActive }) =>
-                `block px-3 py-2 text-sm font-medium rounded-md transition-colors ${
-                  isActive
-                    ? 'bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100 font-semibold'
-                    : 'text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-900'
-                }`
-              }
-            >
-              {link.label}
-            </NavLink>
-          ))}
+      {/* Mobile menu */}
+      {open && (
+        <div id="mobile-menu" className="xl:hidden fixed inset-x-0 top-[108px] bottom-0 z-50 bg-slate-950 text-white overflow-y-auto">
+          <nav aria-label="Mobile" className="px-6 py-6">
+            <ul className="divide-y divide-white/10">
+              {NAV_LINKS.map((l) => {
+                const active = l.match(pathname);
+                return (
+                  <li key={l.to}>
+                    <NavLink
+                      to={l.to}
+                      aria-current={active ? 'page' : undefined}
+                      className={`flex items-center justify-between py-4 font-serif text-2xl ${active ? 'text-amber-400' : 'text-white'}`}
+                    >
+                      {l.label}
+                    </NavLink>
+                  </li>
+                );
+              })}
+            </ul>
+            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm text-slate-300">
+              <Link to="/corrections">Corrections</Link>
+              <Link to="/verify">Verification register</Link>
+              <Link to="/compare">Compare indicators</Link>
+              <Link to="/feed">RSS feed</Link>
+            </div>
+          </nav>
         </div>
       )}
     </header>
