@@ -11,14 +11,14 @@ cape-town-cbd:
   pageUrl: https://pixabay.com/photos/magnifier-schedules-tables-glasses-5245329/
   alt: Research and Analysis
 port-container-terminal:
-  image: ''
-  source: ''
+  image: /uploads/haris-illahi-fT4SwA83jH4-unsplash.jpg
+  source: Pexels
   photographer: ''
   pageUrl: ''
   alt: ''
 mining-operations:
-  image: /uploads/test-photo.jpg
-  source: ''
+  image: /uploads/xusenru-mining-excavator-1736293.jpg
+  source: Pixabay
   photographer: ''
   pageUrl: ''
   alt: ''
