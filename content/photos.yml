@@ -1,7 +1,60 @@
 johannesburg-skyline:
-  image: /uploads/test-photo.jpg
+  image: /uploads/IMG_1376.jpeg
   source: Own photograph
   photographer: Test Photographer
+  pageUrl: ''
   alt: A test picture
+cape-town-cbd:
+  image: ''
+  source: ''
+  photographer: ''
+  pageUrl: ''
+  alt: ''
+port-container-terminal:
+  image: ''
+  source: ''
+  photographer: ''
+  pageUrl: ''
+  alt: ''
 mining-operations:
   image: /uploads/test-photo.jpg
+  source: ''
+  photographer: ''
+  pageUrl: ''
+  alt: ''
+banking-finance:
+  image: ''
+  source: ''
+  photographer: ''
+  pageUrl: ''
+  alt: ''
+retail-street:
+  image: ''
+  source: ''
+  photographer: ''
+  pageUrl: ''
+  alt: ''
+ict-technology:
+  image: ''
+  source: ''
+  photographer: ''
+  pageUrl: ''
+  alt: ''
+energy-grid:
+  image: ''
+  source: ''
+  photographer: ''
+  pageUrl: ''
+  alt: ''
+government-institutions:
+  image: ''
+  source: ''
+  photographer: ''
+  pageUrl: ''
+  alt: ''
+markets-trading:
+  image: ''
+  source: ''
+  photographer: ''
+  pageUrl: ''
+  alt: ''
