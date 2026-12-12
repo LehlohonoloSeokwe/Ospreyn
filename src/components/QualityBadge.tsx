@@ -19,12 +19,12 @@ export const QualityBadge: React.FC<QualityBadgeProps> = ({ status, size = 'sm' 
   if (status === 'VERIFIED') {
     return (
       <span
-        className={`inline-flex items-center gap-1 font-mono text-emerald-700 dark:text-emerald-400 font-medium ${
-          isSm ? 'text-[11px]' : 'text-xs'
+        className={`inline-flex items-center gap-1 text-pos font-medium ${
+          isSm ? 'text-[11.5px]' : 'text-xs'
         }`}
         title="Verified against primary institutional release (World Bank / SARB / Stats SA)"
       >
-        <CheckCircle2 size={iconSize} className="shrink-0 text-emerald-600 dark:text-emerald-400" />
+        <CheckCircle2 size={iconSize} className="shrink-0" />
         <span>Verified Primary Data</span>
       </span>
     );
@@ -33,12 +33,12 @@ export const QualityBadge: React.FC<QualityBadgeProps> = ({ status, size = 'sm' 
   if (status === 'STALE') {
     return (
       <span
-        className={`inline-flex items-center gap-1 font-mono text-amber-700 dark:text-amber-400 font-medium ${
-          isSm ? 'text-[11px]' : 'text-xs'
+        className={`inline-flex items-center gap-1 text-warn font-medium ${
+          isSm ? 'text-[11.5px]' : 'text-xs'
         }`}
         title="Scheduled update pending official publication"
       >
-        <Clock size={iconSize} className="shrink-0 text-amber-600 dark:text-amber-400" />
+        <Clock size={iconSize} className="shrink-0" />
         <span>Update Pending</span>
       </span>
     );
@@ -46,12 +46,12 @@ export const QualityBadge: React.FC<QualityBadgeProps> = ({ status, size = 'sm' 
 
   return (
     <span
-      className={`inline-flex items-center gap-1 font-mono text-rose-700 dark:text-rose-400 font-medium ${
-        isSm ? 'text-[11px]' : 'text-xs'
+      className={`inline-flex items-center gap-1 text-neg font-medium ${
+        isSm ? 'text-[11.5px]' : 'text-xs'
       }`}
       title="Figure pending manual hand verification against gazette"
     >
-      <AlertTriangle size={iconSize} className="shrink-0 text-rose-600 dark:text-rose-400" />
+      <AlertTriangle size={iconSize} className="shrink-0" />
       <span>Pending Verification</span>
     </span>
   );

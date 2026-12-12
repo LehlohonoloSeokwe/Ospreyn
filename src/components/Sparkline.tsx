@@ -15,13 +15,13 @@ interface SparklineProps {
 
 export const Sparkline: React.FC<SparklineProps> = ({
   data,
-  color = '#1d4580',
+  color = 'currentColor',
   width = 120,
   height = 36,
   className = '',
 }) => {
   if (!data || data.length < 2) {
-    return <div style={{ width, height }} className="text-slate-400 text-xs flex items-center">No trend</div>;
+    return <div style={{ width, height }} className="text-slate-500 text-xs flex items-center">No trend</div>;
   }
 
   const min = Math.min(...data);
@@ -52,17 +52,17 @@ export const Sparkline: React.FC<SparklineProps> = ({
     >
       <polyline
         fill="none"
-        stroke={color}
-        strokeWidth="1.75"
-        strokeLinecap="round"
+        style={{ stroke: color }}
+        strokeWidth="1.5"
+        strokeLinecap="butt"
         strokeLinejoin="round"
         points={points}
       />
       <circle
         cx={lastX}
         cy={lastY}
-        r="2.5"
-        fill={color}
+        r="2.25"
+        style={{ fill: color }}
       />
     </svg>
   );

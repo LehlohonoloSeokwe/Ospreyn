@@ -46,20 +46,20 @@ export const Navbar: React.FC = () => {
   const today = new Date().toLocaleDateString('en-ZA', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 
   return (
-    <header className="sticky top-0 z-40">
-      {/* Utility bar */}
-      <div className="bg-slate-950 text-slate-300 text-xs">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-4">
-          <span className="hidden sm:block truncate">{today}</span>
+    <header data-masthead className="sticky top-0 z-40 bg-slate-50 dark:bg-slate-950 border-b border-slate-950 dark:border-slate-200">
+      {/* Dateline and utility links */}
+      <div className="border-b border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400">
+        <div className="frame h-8 flex items-center justify-between gap-4 text-xs">
+          <span className="hidden sm:block truncate num text-[11px]">{today}</span>
           <span className="sm:hidden">Independent economic research</span>
           <nav aria-label="Utility" className="flex items-center gap-5">
-            <Link to="/corrections" className="hover:text-white transition-colors hidden sm:inline">Corrections</Link>
-            <Link to="/verify" className="hover:text-white transition-colors hidden sm:inline">Verification</Link>
-            <Link to="/feed" className="hover:text-white transition-colors inline-flex items-center gap-1.5"><Rss size={12} />RSS</Link>
+            <Link to="/corrections" className="hover:text-slate-950 dark:hover:text-white hidden sm:inline">Corrections</Link>
+            <Link to="/verify" className="hover:text-slate-950 dark:hover:text-white hidden sm:inline">Verification</Link>
+            <Link to="/feed" className="hover:text-slate-950 dark:hover:text-white inline-flex items-center gap-1.5"><Rss size={12} aria-hidden="true" />RSS</Link>
             <button
               onClick={() => setIsDark(!isDark)}
               aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
-              className="p-1 hover:text-white transition-colors"
+              className="p-1 -mr-1 hover:text-slate-950 dark:hover:text-white"
             >
               {isDark ? <Sun size={14} /> : <Moon size={14} />}
             </button>
@@ -67,56 +67,55 @@ export const Navbar: React.FC = () => {
         </div>
       </div>
 
-      {/* Main bar */}
-      <div className="bg-white/95 dark:bg-slate-950/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-6">
-          <Link to="/" aria-label="Ospreyn home" className="shrink-0"><Wordmark /></Link>
+      {/* Masthead */}
+      <div className="frame h-16 flex items-center justify-between gap-6">
+        <Link to="/" aria-label="Ospreyn home" className="shrink-0"><Wordmark /></Link>
 
-          <nav aria-label="Primary" className="hidden xl:flex items-center gap-6 text-[14px] font-medium">
-            {NAV_LINKS.map((l) => {
-              const active = l.match(pathname);
-              return (
-                <NavLink
-                  key={l.to}
-                  to={l.to}
-                  aria-current={active ? 'page' : undefined}
-                  className={`whitespace-nowrap py-1.5 border-b-2 transition-colors ${
-                    active
-                      ? 'text-slate-950 dark:text-white border-bronze'
-                      : 'text-slate-600 dark:text-slate-300 border-transparent hover:text-slate-950 dark:hover:text-white hover:border-slate-300 dark:hover:border-slate-600'
-                  }`}
-                >
-                  {l.label}
-                </NavLink>
-              );
-            })}
-          </nav>
+        <nav aria-label="Primary" className="hidden xl:flex items-stretch gap-6 h-full text-[13.5px]">
+          {NAV_LINKS.map((l) => {
+            const active = l.match(pathname);
+            return (
+              <NavLink
+                key={l.to}
+                to={l.to}
+                aria-current={active ? 'page' : undefined}
+                className={`relative flex items-center whitespace-nowrap ${
+                  active
+                    ? 'text-slate-950 dark:text-white font-semibold'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white'
+                }`}
+              >
+                {l.label}
+                {active && <span className="absolute inset-x-0 -bottom-px h-0.5 bg-accent" aria-hidden="true" />}
+              </NavLink>
+            );
+          })}
+        </nav>
 
-          <button
-            onClick={() => setOpen(!open)}
-            aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            className="xl:hidden p-2 -mr-2 text-slate-900 dark:text-white"
-          >
-            {open ? <X size={26} /> : <Menu size={26} />}
-          </button>
-        </div>
+        <button
+          onClick={() => setOpen(!open)}
+          aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          className="xl:hidden p-2 -mr-2 text-slate-950 dark:text-white"
+        >
+          {open ? <X size={24} /> : <Menu size={24} />}
+        </button>
       </div>
 
       {/* Mobile menu */}
       {open && (
-        <div id="mobile-menu" className="xl:hidden fixed inset-x-0 top-[108px] bottom-0 z-50 bg-slate-950 text-white overflow-y-auto">
-          <nav aria-label="Mobile" className="px-6 py-6">
-            <ul className="divide-y divide-white/10">
+        <div id="mobile-menu" className="xl:hidden fixed inset-x-0 top-24 bottom-0 z-50 bg-slate-50 dark:bg-slate-950 overflow-y-auto">
+          <nav aria-label="Mobile" className="frame py-4">
+            <ul className="border-t border-slate-950 dark:border-slate-200">
               {NAV_LINKS.map((l) => {
                 const active = l.match(pathname);
                 return (
-                  <li key={l.to}>
+                  <li key={l.to} className="border-b border-slate-200 dark:border-slate-800">
                     <NavLink
                       to={l.to}
                       aria-current={active ? 'page' : undefined}
-                      className={`flex items-center justify-between py-4 font-serif text-2xl ${active ? 'text-amber-400' : 'text-white'}`}
+                      className={`flex items-center py-3.5 font-serif text-2xl ${active ? 'text-accent border-l-2 border-accent pl-4' : 'text-slate-950 dark:text-white pl-0'}`}
                     >
                       {l.label}
                     </NavLink>
@@ -124,11 +123,11 @@ export const Navbar: React.FC = () => {
                 );
               })}
             </ul>
-            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm text-slate-300">
-              <Link to="/corrections">Corrections</Link>
-              <Link to="/verify">Verification register</Link>
-              <Link to="/compare">Compare indicators</Link>
-              <Link to="/feed">RSS feed</Link>
+            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm text-slate-600 dark:text-slate-400">
+              <Link to="/corrections" className="underline underline-offset-4">Corrections</Link>
+              <Link to="/verify" className="underline underline-offset-4">Verification register</Link>
+              <Link to="/compare" className="underline underline-offset-4">Compare indicators</Link>
+              <Link to="/feed" className="underline underline-offset-4">RSS feed</Link>
             </div>
           </nav>
         </div>

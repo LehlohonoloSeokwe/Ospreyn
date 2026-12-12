@@ -46,9 +46,9 @@ export const MetricCard: React.FC<MetricCardProps> = ({ metric }) => {
   const deltaColorClass = isZeroDelta
     ? 'text-slate-600 dark:text-slate-400'
     : isFavorable
-    ? 'text-emerald-700 dark:text-emerald-400'
-    : 'text-rose-700 dark:text-rose-400';
-  const sparklineColor = isZeroDelta ? '#64748b' : isFavorable ? '#2a5698' : '#be123c';
+    ? 'text-pos'
+    : 'text-neg';
+  const sparklineColor = isZeroDelta ? 'var(--ink-3)' : isFavorable ? 'var(--pos)' : 'var(--neg)';
 
   let displayValue = formatNumber(metric.latestValue, metric.unit === '%' || metric.unit.includes('ZAR') ? 2 : 1);
   if (metric.unit.includes('ZAR')) displayValue = `R ${displayValue}`;
@@ -57,10 +57,10 @@ export const MetricCard: React.FC<MetricCardProps> = ({ metric }) => {
   const deltaText = `${isPositiveDelta ? '+' : ''}${formatNumber(metric.changeAbsolute, 2)} (${isPositiveDelta ? '+' : ''}${formatNumber(metric.changePercentage, 1)}%)`;
 
   return (
-    <div className="group flex flex-col justify-between border-t-2 border-slate-900 dark:border-slate-200 pt-4 bg-transparent">
+    <article className="group flex flex-col justify-between border-t border-slate-950 dark:border-slate-200 pt-3">
       <div>
         <div className="flex items-start justify-between gap-3">
-          <Link to={`/indicators/${metric.id}`} className="font-serif text-lg font-semibold text-slate-900 dark:text-slate-100 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors">
+          <Link to={`/indicators/${metric.id}`} className="font-serif text-lg font-semibold leading-snug text-slate-950 dark:text-slate-50 hover:text-accent">
             {metric.shortName}
           </Link>
           <QualityBadge status={metric.qualityStatus} size="sm" />
@@ -68,10 +68,10 @@ export const MetricCard: React.FC<MetricCardProps> = ({ metric }) => {
 
         <div className="flex items-end justify-between gap-4 mt-3">
           <div>
-            <span className="font-serif text-5xl font-semibold tracking-tight text-slate-950 dark:text-white tabular-nums leading-none">
+            <span className="figure block whitespace-nowrap text-[2.75rem] font-semibold text-slate-950 dark:text-white leading-none">
               {displayValue}
             </span>
-            <span className="block text-xs text-slate-500 dark:text-slate-400 mt-2">
+            <span className="num block text-[11px] text-slate-600 dark:text-slate-400 mt-2">
               {metric.lastPeriod} · {metric.unit}
             </span>
           </div>
@@ -80,46 +80,46 @@ export const MetricCard: React.FC<MetricCardProps> = ({ metric }) => {
           </div>
         </div>
 
-        <div className="mt-3 text-sm font-medium">
+        <div className="mt-3 text-[13px] font-medium">
           {isPositiveDelta && (
-            <span className={`inline-flex items-center gap-1 ${deltaColorClass}`}>
-              <ArrowUpRight size={15} aria-hidden="true" />
+            <span className={`inline-flex flex-wrap items-baseline gap-x-1.5 ${deltaColorClass}`}>
+              <ArrowUpRight size={14} aria-hidden="true" className="self-center" />
               <span>Higher than previous period</span>
-              <span className="tabular-nums font-normal text-slate-500 dark:text-slate-400">{deltaText}</span>
+              <span className="num text-xs font-normal text-slate-600 dark:text-slate-400">{deltaText}</span>
             </span>
           )}
           {isNegativeDelta && (
-            <span className={`inline-flex items-center gap-1 ${deltaColorClass}`}>
-              <ArrowDownRight size={15} aria-hidden="true" />
+            <span className={`inline-flex flex-wrap items-baseline gap-x-1.5 ${deltaColorClass}`}>
+              <ArrowDownRight size={14} aria-hidden="true" className="self-center" />
               <span>Lower than previous period</span>
-              <span className="tabular-nums font-normal text-slate-500 dark:text-slate-400">{deltaText}</span>
+              <span className="num text-xs font-normal text-slate-600 dark:text-slate-400">{deltaText}</span>
             </span>
           )}
           {isZeroDelta && (
-            <span className="inline-flex items-center gap-1 text-slate-600 dark:text-slate-400">
-              <Minus size={14} aria-hidden="true" />
+            <span className="inline-flex flex-wrap items-baseline gap-x-1.5 text-slate-600 dark:text-slate-400">
+              <Minus size={13} aria-hidden="true" className="self-center" />
               <span>Unchanged</span>
-              <span className="tabular-nums font-normal text-slate-500">0.00 (0.0%)</span>
+              <span className="num text-xs font-normal">0.00 (0.0%)</span>
             </span>
           )}
         </div>
       </div>
 
-      <div className="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+      <div className="mt-4 pt-2.5 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 text-xs text-slate-600 dark:text-slate-400">
         <a
           href={metric.sourceUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="truncate hover:text-slate-900 dark:hover:text-slate-200 transition-colors inline-flex items-center gap-1"
+          className="truncate hover:text-slate-950 dark:hover:text-slate-100 inline-flex items-center gap-1"
           title={`Source: ${metric.sourceName}`}
         >
           <span className="truncate">{metric.sourceName}</span>
-          <ExternalLink size={10} className="shrink-0" />
+          <ExternalLink size={10} className="shrink-0" aria-hidden="true" />
         </a>
-        <Link to={`/indicators/${metric.id}`} className="text-emerald-700 dark:text-emerald-400 hover:underline font-semibold shrink-0">
+        <Link to={`/indicators/${metric.id}`} className="text-accent hover:underline underline-offset-4 font-medium shrink-0">
           Full series
         </Link>
       </div>
-    </div>
+    </article>
   );
 };

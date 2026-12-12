@@ -50,76 +50,73 @@ export const DataTableModal: React.FC<DataTableModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-labelledby="data-table-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs animate-in fade-in duration-150"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60"
     >
-      <div className="relative w-full max-w-3xl max-h-[85vh] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-2xl flex flex-col overflow-hidden">
+      <div className="relative w-full max-w-3xl max-h-[85vh] bg-slate-50 dark:bg-slate-950 border border-slate-950 dark:border-slate-300 flex flex-col overflow-hidden">
         {/* Header */}
-        <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4">
+        <div className="px-6 py-4 border-b border-slate-950 dark:border-slate-300 flex items-start justify-between gap-4">
           <div>
-            <h3 id="data-table-title" className="text-lg font-serif font-semibold text-slate-900 dark:text-slate-100">
+            <h3 id="data-table-title" className="font-serif text-xl font-semibold text-slate-950 dark:text-white">
               Raw Data Series: {indicator.shortName}
             </h3>
-            <p className="text-xs font-mono text-slate-500 dark:text-slate-400 mt-0.5">
+            <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
               Unit: {indicator.unit} · Frequency: {indicator.frequency} · Source: {indicator.sourceName}
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
-            <button
-              onClick={() => exportIndicatorToCsv(indicator)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-md transition-colors"
-            >
+          <div className="flex items-center gap-2 shrink-0">
+            <button onClick={() => exportIndicatorToCsv(indicator)} className="ctl">
               <Download size={13} aria-hidden="true" />
               <span>Export CSV</span>
             </button>
             <button
               onClick={onClose}
               aria-label="Close data table"
-              className="p-1.5 text-slate-500 hover:text-slate-900 dark:hover:text-slate-100 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+              className="p-1.5 text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white border border-transparent hover:border-slate-950 dark:hover:border-slate-300"
             >
               <X size={18} />
             </button>
           </div>
         </div>
 
-        {/* Scrollable Table */}
-        <div className="flex-1 overflow-auto p-6">
+        {/* Scrollable table */}
+        <div className="flex-1 overflow-auto px-6 pb-4">
           <table className="w-full text-left border-collapse text-xs">
             <caption className="sr-only">
               Historical values and event annotations for {indicator.indicatorName}
             </caption>
-            <thead>
-              <tr className="border-b border-slate-200 dark:border-slate-800 font-mono text-slate-600 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/50">
-                <th scope="col" className="py-2.5 px-3 font-semibold">
+            <thead className="sticky top-0 bg-slate-50 dark:bg-slate-950">
+              <tr className="border-b border-slate-950 dark:border-slate-300 text-slate-700 dark:text-slate-300">
+                <th scope="col" className="py-2.5 pr-3 font-semibold">
                   <button
                     onClick={() => setSortOrder(sortOrder === 'desc' ? 'asc' : 'desc')}
-                    className="inline-flex items-center gap-1 hover:text-slate-900 dark:hover:text-slate-100"
+                    className="inline-flex items-center gap-1 hover:text-accent"
                   >
                     <span>Period</span>
-                    <ArrowUpDown size={12} />
+                    <ArrowUpDown size={12} aria-hidden="true" />
                   </button>
                 </th>
                 <th scope="col" className="py-2.5 px-3 text-right font-semibold">
                   Value ({indicator.unit})
                 </th>
-                <th scope="col" className="py-2.5 px-3 font-semibold">
+                <th scope="col" className="py-2.5 pl-3 font-semibold">
                   Historical Context / Annotation
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60 font-mono">
+            <tbody>
               {sortedData.map((row: DatasetRecord) => (
                 <tr
                   key={row.period}
-                  className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors"
+                  className="border-b border-slate-200 dark:border-slate-800 even:bg-slate-100/70 dark:even:bg-slate-900/70"
                 >
-                  <td className="py-2.5 px-3 font-medium text-slate-900 dark:text-slate-100">
+                  <td className="num py-2 pr-3 pl-1 text-slate-950 dark:text-slate-50">
                     {row.period}
                   </td>
-                  <td className="py-2.5 px-3 text-right tabular-nums font-semibold text-slate-900 dark:text-slate-100">
+                  <td className="num py-2 px-3 text-right font-medium text-slate-950 dark:text-slate-50">
                     {formatNumber(row.value, 2)}
                   </td>
-                  <td className="py-2.5 px-3 text-slate-600 dark:text-slate-400 font-sans">
+                  <td className="py-2 pl-3 text-slate-700 dark:text-slate-300">
                     {row.annotation || '—'}
                   </td>
                 </tr>
@@ -129,13 +126,13 @@ export const DataTableModal: React.FC<DataTableModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-3 bg-slate-50 dark:bg-slate-950/50 border-t border-slate-200 dark:border-slate-800 text-[11px] font-mono text-slate-500 dark:text-slate-400 flex items-center justify-between">
-          <span>{indicator.data.length} historical observations recorded</span>
+        <div className="px-6 py-3 bg-slate-100 dark:bg-slate-900 border-t border-slate-300 dark:border-slate-700 text-[11px] text-slate-600 dark:text-slate-400 flex items-center justify-between gap-4">
+          <span><span className="num">{indicator.data.length}</span> historical observations recorded</span>
           <a
             href={indicator.sourceUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:underline text-emerald-700 dark:text-emerald-400"
+            className="text-accent underline underline-offset-4"
           >
             Direct Source Link ↗
           </a>

@@ -7,20 +7,27 @@ interface PageHeroProps {
   title: React.ReactNode;
   intro?: React.ReactNode;
   children?: React.ReactNode;
+  /** Registry and reference pages set this to drop the photograph and give the text the full measure. */
+  compact?: boolean;
 }
 
-/** The standard opening band for every inner page: photograph, serif headline, short introduction. */
-export const PageHero: React.FC<PageHeroProps> = ({ slot, eyebrow, title, intro, children }) => (
-  <section className="relative isolate bg-slate-950 text-white">
-    <Photo slot={slot} priority sizes="100vw" className="absolute inset-0 -z-10" />
-    <div className="absolute inset-0 -z-10 bg-gradient-to-r from-slate-950/90 via-slate-950/70 to-slate-950/30" aria-hidden="true" />
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
-      <div className="max-w-3xl">
-        {eyebrow && <p className="text-sm font-semibold text-amber-400 mb-3">{eyebrow}</p>}
-        <h1 className="font-serif text-4xl sm:text-5xl font-semibold leading-[1.1] tracking-tight">{title}</h1>
-        {intro && <p className="mt-5 text-lg text-slate-200 leading-relaxed max-w-2xl">{intro}</p>}
-        {children && <div className="mt-6">{children}</div>}
+/** Opening of every inner page: a heavy rule, the headline set on the page itself, and a photograph held to a side column. */
+export const PageHero: React.FC<PageHeroProps> = ({ slot, eyebrow, title, intro, children, compact }) => (
+  <header className="border-b border-slate-200 dark:border-slate-800">
+    <div className="frame pt-8 pb-10 sm:pt-10 sm:pb-12">
+      <div className="border-t-2 border-slate-950 dark:border-slate-200 pt-6 grid lg:grid-cols-12 gap-8 lg:gap-14 items-end">
+        <div className={compact ? 'lg:col-span-9' : 'lg:col-span-7'}>
+          {eyebrow && <p className="text-sm font-medium text-accent mb-3">{eyebrow}</p>}
+          <h1 className="font-serif text-[2.25rem] sm:text-5xl lg:text-[3.5rem] font-semibold leading-[1.05] tracking-[-0.022em] text-slate-950 dark:text-white">{title}</h1>
+          {intro && <p className="mt-5 text-[1.0625rem] sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-[62ch]">{intro}</p>}
+          {children && <div className="mt-6">{children}</div>}
+        </div>
+        {!compact && (
+          <div className="lg:col-span-5">
+            <Photo slot={slot} priority sizes="(min-width:1024px) 40vw, 100vw" className="aspect-[4/3] w-full" />
+          </div>
+        )}
       </div>
     </div>
-  </section>
+  </header>
 );

@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { PHOTOS, PlateKind, uploadFor, creditLine, isUploadPath } from '../content/photos';
 
-/** A navy illustration shown while a slot has no photograph. Pure SVG, so it costs nothing to load. */
+/** A monochrome illustration plate shown while a slot has no photograph. Flat fills, pure SVG, so it costs nothing to load. */
 const Plate: React.FC<{ kind: PlateKind }> = ({ kind }) => {
-  const ink = '#0b1d3b';
-  const mid = '#16305a';
-  const far = '#27467a';
+  const ink = '#2a2a28';
+  const mid = '#77756d';
+  const far = '#a8a59b';
   let scene: React.ReactNode;
   switch (kind) {
     case 'port':
@@ -83,15 +83,8 @@ const Plate: React.FC<{ kind: PlateKind }> = ({ kind }) => {
   }
   return (
     <svg className="absolute inset-0 h-full w-full" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs>
-        <linearGradient id={`sky-${kind}`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#08112a" />
-          <stop offset=".7" stopColor="#1b3a6b" />
-          <stop offset="1" stopColor="#3a5e92" />
-        </linearGradient>
-      </defs>
-      <rect width="1600" height="900" fill={`url(#sky-${kind})`} />
-      <circle cx="1240" cy="260" r="64" fill="#b08a4a" opacity=".55" />
+      <rect width="1600" height="900" fill="#e8e4da" />
+      <circle cx="1240" cy="260" r="56" style={{ fill: 'var(--accent)' }} opacity=".9" />
       {scene}
     </svg>
   );
@@ -131,7 +124,7 @@ const PhotoInner: React.FC<PhotoProps> = ({ slot, className = '', sizes = '100vw
     className: `absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${loaded ? 'opacity-100' : 'opacity-0'}`,
   };
   return (
-    <div className={`${className.includes('absolute') ? '' : 'relative'} overflow-hidden bg-slate-900 ${className}`} role={loaded ? 'img' : undefined} aria-label={loaded ? text : undefined} aria-hidden={loaded ? undefined : true}>
+    <div className={`${className.includes('absolute') ? '' : 'relative'} overflow-hidden bg-slate-200 ${className}`} role={loaded ? 'img' : undefined} aria-label={loaded ? text : undefined} aria-hidden={loaded ? undefined : true}>
       <Plate kind={def.plate} />
       {stage === 'upload' && upload?.image && (
         <img src={upload.image} {...common} onError={() => { setLoaded(false); setStage('file'); }} />
@@ -143,7 +136,7 @@ const PhotoInner: React.FC<PhotoProps> = ({ slot, className = '', sizes = '100vw
         </picture>
       )}
       {loaded && creditText && (
-        <span className="absolute bottom-0 right-0 bg-black/55 px-2 py-0.5 text-[10px] text-white/90">Photo: {creditText}</span>
+        <span className="absolute bottom-0 right-0 bg-slate-950/70 px-2 py-0.5 text-[10px] text-slate-50">Photo: {creditText}</span>
       )}
     </div>
   );

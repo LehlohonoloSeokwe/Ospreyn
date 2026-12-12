@@ -5,18 +5,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import {
-  ExternalLink,
-  ShieldCheck,
-  TrendingUp,
-  HelpCircle,
-  Users,
-  Calendar,
-  Layers,
-  ArrowLeft,
-  ChevronRight,
-  Database,
-} from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 import { IndicatorDataset } from '../types';
 import { IndicatorChart } from '../components/IndicatorChart';
 import { DefinitionNote } from '../components/DefinitionNote';
@@ -86,196 +75,169 @@ export const IndicatorDetailPage: React.FC = () => {
         {indicator && (
           <div className="flex flex-wrap items-end gap-x-10 gap-y-4">
             <div>
-              <p className="font-serif text-6xl sm:text-7xl font-semibold tabular-nums leading-none">
+              <p className="figure text-6xl sm:text-7xl font-semibold leading-none text-slate-950 dark:text-white">
                 {formatNumber(indicator.latestValue, 2)}
-                <span className="text-2xl text-slate-300 ml-2 font-normal">{indicator.unit}</span>
+                <span className="text-2xl text-slate-600 dark:text-slate-400 ml-2 font-normal">{indicator.unit}</span>
               </p>
-              <p className="mt-3 text-sm text-slate-300">
+              <p className="mt-3 num text-sm text-slate-600 dark:text-slate-300">
                 Previous period {formatNumber(indicator.previousValue, 2)} {indicator.unit} ({indicator.changeAbsolute > 0 ? '+' : ''}{indicator.changeAbsolute})
               </p>
             </div>
-            <span className="inline-block bg-white px-2.5 py-1.5"><QualityBadge status={indicator.qualityStatus} size="sm" /></span>
+            <QualityBadge status={indicator.qualityStatus} size="md" />
           </div>
         )}
       </PageHero>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 pb-4">
-      <nav aria-label="Indicators" className="mb-10 overflow-x-auto border-b border-slate-200 dark:border-slate-800">
-        <div className="flex items-center gap-8 min-w-max">
-          {ALL_INDICATORS_NAV.map((item) => (
-            <Link
-              key={item.id}
-              to={`/indicators/${item.id}`}
-              aria-current={item.id === id ? 'page' : undefined}
-              className={`pb-3 -mb-px border-b-2 text-sm font-semibold transition-colors ${
-                item.id === id ? 'border-bronze text-slate-950 dark:text-white' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white'
-              }`}
-            >
-              {item.name}
+      <div className="frame mt-8 pb-4">
+        <nav aria-label="Indicators" className="mb-10 overflow-x-auto border-b border-slate-200 dark:border-slate-800">
+          <div className="flex items-center gap-8 min-w-max">
+            {ALL_INDICATORS_NAV.map((item) => (
+              <Link
+                key={item.id}
+                to={`/indicators/${item.id}`}
+                aria-current={item.id === id ? 'page' : undefined}
+                className={`pb-3 -mb-px border-b-2 text-sm ${
+                  item.id === id ? 'border-accent text-slate-950 dark:text-white font-semibold' : 'border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white'
+                }`}
+              >
+                {item.name}
+              </Link>
+            ))}
+            <Link to="/compare" className="pb-3 -mb-px border-b-2 border-transparent text-sm text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white">Compare two indicators</Link>
+          </div>
+        </nav>
+
+        {loading ? (
+          <div className="space-y-6">
+            <div className="h-20 border-t border-slate-950 dark:border-slate-200 bg-slate-200/50 dark:bg-slate-800/40" />
+            <div className="h-96 border-t border-slate-950 dark:border-slate-200 bg-slate-200/50 dark:bg-slate-800/40" />
+          </div>
+        ) : error || !indicator ? (
+          <div className="border-t border-slate-950 dark:border-slate-200 pt-4 max-w-xl">
+            <h2 className="font-serif text-2xl font-semibold text-slate-950 dark:text-white mb-2">Indicator Not Found</h2>
+            <p className="text-sm text-slate-600 dark:text-slate-400 mb-4">{error || 'Unknown indicator ID.'}</p>
+            <Link to="/" className="text-sm text-accent font-semibold underline underline-offset-4">
+              ← Return to Overview
             </Link>
-          ))}
-          <Link to="/compare" className="pb-3 -mb-px border-b-2 border-transparent text-sm font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white">Compare two indicators</Link>
-        </div>
-      </nav>
+          </div>
+        ) : (
+          <div className="grid lg:grid-cols-12 gap-x-14 gap-y-4">
+            {/* Dominant column: the series and the reading of it */}
+            <div className="lg:col-span-8 min-w-0">
+              <IndicatorChart indicator={indicator} defaultTimeRange="10Y" />
 
-      {loading ? (
-        <div className="space-y-6">
-          <div className="h-20 bg-slate-100 dark:bg-slate-800 rounded-lg animate-pulse" />
-          <div className="h-96 bg-slate-100 dark:bg-slate-800 rounded-lg animate-pulse" />
-        </div>
-      ) : error || !indicator ? (
-        <div className="p-8 text-center bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl">
-          <h2 className="text-xl font-serif font-bold text-slate-900 dark:text-slate-100 mb-2">Indicator Not Found</h2>
-          <p className="text-sm text-slate-600 dark:text-slate-400 mb-4">{error || 'Unknown indicator ID.'}</p>
-          <Link to="/" className="text-xs font-mono text-emerald-700 dark:text-emerald-400 font-semibold hover:underline">
-            ← Return to Overview
-          </Link>
-        </div>
-      ) : (
-        <>
-          {/* Interactive Chart Graphic */}
-          <IndicatorChart indicator={indicator} defaultTimeRange="10Y" />
+              <section className="mt-12 border-t-2 border-slate-950 dark:border-slate-200 pt-4" aria-labelledby="analysis-heading">
+                <p className="text-sm text-slate-600 dark:text-slate-400">Written Policy Analysis · Ospreyn</p>
+                <h2 id="analysis-heading" className="mt-1 font-serif text-2xl sm:text-[1.75rem] font-semibold leading-snug tracking-[-0.015em] text-slate-950 dark:text-white">
+                  What This Means: Three-Tier Strategic Assessment
+                </h2>
 
-          {/* Institutional Definition & Methodology Note */}
-          <DefinitionNote
-            definition={indicator.definitionNote}
-            methodologyDetail={indicator.methodologyDetail}
-          />
-
-          {/* "What This Means" Policy Analysis Block (Separated from Data) */}
-          <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 sm:p-8 my-8 shadow-xs">
-            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
-              <ShieldCheck size={14} className="text-emerald-700 dark:text-emerald-400" />
-              <span>Written Policy Analysis · Ospreyn</span>
-            </div>
-
-            <h2 className="text-2xl font-serif font-bold text-slate-900 dark:text-slate-100 mb-6">
-              What This Means: Three-Tier Strategic Assessment
-            </h2>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 divide-y md:divide-y-0 md:divide-x divide-slate-100 dark:divide-slate-800">
-              {/* Part 1: Trend */}
-              <div className="pt-4 md:pt-0 md:pr-6 space-y-2">
-                <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100 font-serif font-semibold text-base">
-                  <TrendingUp size={16} className="text-emerald-700 dark:text-emerald-400" />
-                  <span>1. The Trend</span>
+                <div className="mt-6 grid md:grid-cols-3 gap-6 md:gap-0 md:divide-x divide-slate-200 dark:divide-slate-800">
+                  <div className="md:pr-6">
+                    <h3 className="font-serif text-lg font-semibold text-slate-950 dark:text-white">1. The Trend</h3>
+                    <p className="mt-2 text-[15px] text-slate-700 dark:text-slate-300 leading-relaxed">{analysis.trend}</p>
+                  </div>
+                  <div className="md:px-6">
+                    <h3 className="font-serif text-lg font-semibold text-slate-950 dark:text-white">2. Why It Matters</h3>
+                    <p className="mt-2 text-[15px] text-slate-700 dark:text-slate-300 leading-relaxed">{analysis.whyItMatters}</p>
+                  </div>
+                  <div className="md:pl-6">
+                    <h3 className="font-serif text-lg font-semibold text-slate-950 dark:text-white">3. Who Is Affected</h3>
+                    <p className="mt-2 text-[15px] text-slate-700 dark:text-slate-300 leading-relaxed">{analysis.whoIsAffected}</p>
+                  </div>
                 </div>
-                <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-sans">
-                  {analysis.trend}
-                </p>
-              </div>
 
-              {/* Part 2: Why it matters */}
-              <div className="pt-4 md:pt-0 md:px-6 space-y-2">
-                <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100 font-serif font-semibold text-base">
-                  <HelpCircle size={16} className="text-amber-600 dark:text-amber-400" />
-                  <span>2. Why It Matters</span>
-                </div>
-                <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-sans">
-                  {analysis.whyItMatters}
-                </p>
-              </div>
+                {analysis.sources.length > 0 && (
+                  <div className="mt-8 pt-4 border-t border-slate-200 dark:border-slate-800">
+                    <h3 className="text-sm font-semibold text-slate-950 dark:text-slate-100 mb-2">Sources for this analysis</h3>
+                    <ul className="list-disc pl-5 space-y-1 text-xs text-slate-600 dark:text-slate-400 marker:text-slate-400">
+                      {analysis.sources.map((src) => (
+                        <li key={src}>{src}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </section>
 
-              {/* Part 3: Who is affected */}
-              <div className="pt-4 md:pt-0 md:pl-6 space-y-2">
-                <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100 font-serif font-semibold text-base">
-                  <Users size={16} className="text-indigo-600 dark:text-indigo-400" />
-                  <span>3. Who Is Affected</span>
-                </div>
-                <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-sans">
-                  {analysis.whoIsAffected}
-                </p>
-              </div>
+              {indicator.secondarySeries && (
+                <section className="mt-12 border-t border-slate-950 dark:border-slate-200 pt-4">
+                  <p className="text-sm text-slate-600 dark:text-slate-400">Complementary Domestic Series · {indicator.secondarySeries.sourceName}</p>
+                  <h3 className="mt-1 font-serif text-xl font-semibold text-slate-950 dark:text-white">
+                    {indicator.secondarySeries.name}
+                  </h3>
+                  <p className="mt-2 mb-4 text-sm text-slate-600 dark:text-slate-400 max-w-[70ch]">
+                    {indicator.secondarySeries.definitionNote}
+                  </p>
+
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-xs text-left border-collapse">
+                      <thead>
+                        <tr className="border-b border-slate-950 dark:border-slate-300 text-slate-700 dark:text-slate-300">
+                          <th className="py-2 pr-3 font-semibold">Period</th>
+                          <th className="py-2 px-3 text-right font-semibold">Value ({indicator.secondarySeries.unit})</th>
+                          <th className="py-2 pl-3 font-semibold">Institutional Annotation</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {indicator.secondarySeries.data.slice(-8).map((row) => (
+                          <tr key={row.period} className="border-b border-slate-200 dark:border-slate-800 even:bg-slate-100/70 dark:even:bg-slate-900/70">
+                            <td className="num py-2 pr-3 pl-1 text-slate-950 dark:text-slate-50">{row.period}</td>
+                            <td className="num py-2 px-3 text-right font-medium text-slate-950 dark:text-slate-50">
+                              {formatNumber(row.value, 2)}
+                            </td>
+                            <td className="py-2 pl-3 text-slate-700 dark:text-slate-300">{row.annotation || '—'}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+              )}
             </div>
 
-            {analysis.sources.length > 0 && (
-              <div className="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800">
-                <h3 className="text-xs font-mono font-semibold text-slate-700 dark:text-slate-300 mb-2">Sources for this analysis</h3>
-                <ul className="list-disc pl-5 space-y-1 text-xs font-mono text-slate-500 dark:text-slate-400">
-                  {analysis.sources.map((src) => (
-                    <li key={src}>{src}</li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </section>
+            {/* Secondary rail: how to read it, where it came from */}
+            <aside className="lg:col-span-4 lg:pl-8 lg:border-l border-slate-200 dark:border-slate-800 lg:mt-6" aria-label="Definition and source">
+              <div className="lg:sticky lg:top-28 space-y-10">
+                <DefinitionNote
+                  definition={indicator.definitionNote}
+                  methodologyDetail={indicator.methodologyDetail}
+                />
 
-          {/* Secondary Series Section if available (e.g. Monthly Stats SA CPI or QLFS breakdown) */}
-          {indicator.secondarySeries && (
-            <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 sm:p-8 my-8 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
-                <Layers size={14} className="text-indigo-600 dark:text-indigo-400" />
-                <span>Complementary Domestic Series · {indicator.secondarySeries.sourceName}</span>
+                <section className="border-t border-slate-950 dark:border-slate-200 pt-3" aria-labelledby="source-panel-heading">
+                  <h3 id="source-panel-heading" className="font-serif text-base font-semibold text-slate-950 dark:text-white">Primary Source Verification Panel</h3>
+                  <dl className="mt-3 text-sm divide-y divide-slate-200 dark:divide-slate-800 border-y border-slate-200 dark:border-slate-800">
+                    <div className="py-2 grid grid-cols-[7.5rem_1fr] gap-3">
+                      <dt className="text-slate-600 dark:text-slate-400">Institution:</dt>
+                      <dd className="font-medium text-slate-950 dark:text-slate-100">{indicator.sourceName}</dd>
+                    </div>
+                    <div className="py-2 grid grid-cols-[7.5rem_1fr] gap-3">
+                      <dt className="text-slate-600 dark:text-slate-400">Catalog Code:</dt>
+                      <dd className="num text-[13px] font-medium text-slate-950 dark:text-slate-100 break-all">{indicator.seriesCode || 'Domestic Official'}</dd>
+                    </div>
+                    <div className="py-2 grid grid-cols-[7.5rem_1fr] gap-3">
+                      <dt className="text-slate-600 dark:text-slate-400">Harvest Date:</dt>
+                      <dd className="num text-[13px] font-medium text-slate-950 dark:text-slate-100">{indicator.retrievalDate}</dd>
+                    </div>
+                    <div className="py-2 grid grid-cols-[7.5rem_1fr] gap-3">
+                      <dt className="text-slate-600 dark:text-slate-400">Attribution Link:</dt>
+                      <dd>
+                        <a
+                          href={indicator.sourceUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-medium text-accent underline underline-offset-4 inline-flex items-center gap-1"
+                        >
+                          <span>Open Official Source</span>
+                          <ExternalLink size={11} aria-hidden="true" />
+                        </a>
+                      </dd>
+                    </div>
+                  </dl>
+                </section>
               </div>
-
-              <h3 className="text-xl font-serif font-bold text-slate-900 dark:text-slate-100 mb-2">
-                {indicator.secondarySeries.name}
-              </h3>
-              <p className="text-xs text-slate-600 dark:text-slate-400 font-sans mb-4">
-                {indicator.secondarySeries.definitionNote}
-              </p>
-
-              <div className="overflow-x-auto">
-                <table className="w-full text-xs text-left font-mono border-collapse">
-                  <thead>
-                    <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 text-slate-600 dark:text-slate-400">
-                      <th className="py-2 px-3 font-semibold">Period</th>
-                      <th className="py-2 px-3 text-right font-semibold">Value ({indicator.secondarySeries.unit})</th>
-                      <th className="py-2 px-3 font-semibold">Institutional Annotation</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
-                    {indicator.secondarySeries.data.slice(-8).map((row) => (
-                      <tr key={row.period} className="hover:bg-slate-50/60 dark:hover:bg-slate-800/30">
-                        <td className="py-2 px-3 font-medium text-slate-900 dark:text-slate-100">{row.period}</td>
-                        <td className="py-2 px-3 text-right font-bold text-slate-900 dark:text-slate-100 tabular-nums">
-                          {formatNumber(row.value, 2)}
-                        </td>
-                        <td className="py-2 px-3 text-slate-500 dark:text-slate-400 font-sans">{row.annotation || '—'}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </section>
-          )}
-
-          {/* Primary Source Panel */}
-          <section className="bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-xl p-5 sm:p-6 my-8 text-xs font-mono">
-            <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300 font-semibold uppercase tracking-wider mb-3">
-              <Database size={14} className="text-emerald-700 dark:text-emerald-400" />
-              <span>Primary Source Verification Panel</span>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-slate-600 dark:text-slate-400">
-              <div>
-                <span className="block text-slate-400 dark:text-slate-500">Institution:</span>
-                <span className="font-semibold text-slate-800 dark:text-slate-200">{indicator.sourceName}</span>
-              </div>
-              <div>
-                <span className="block text-slate-400 dark:text-slate-500">Catalog Code:</span>
-                <span className="font-semibold text-slate-800 dark:text-slate-200">{indicator.seriesCode || 'Domestic Official'}</span>
-              </div>
-              <div>
-                <span className="block text-slate-400 dark:text-slate-500">Harvest Date:</span>
-                <span className="font-semibold text-slate-800 dark:text-slate-200">{indicator.retrievalDate}</span>
-              </div>
-              <div>
-                <span className="block text-slate-400 dark:text-slate-500">Attribution Link:</span>
-                <a
-                  href={indicator.sourceUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-semibold text-emerald-700 dark:text-emerald-400 hover:underline inline-flex items-center gap-1"
-                >
-                  <span>Open Official Source</span>
-                  <ExternalLink size={11} />
-                </a>
-              </div>
-            </div>
-          </section>
-        </>
-      )}
+            </aside>
+          </div>
+        )}
       </div>
     </>
   );

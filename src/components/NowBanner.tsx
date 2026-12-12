@@ -98,11 +98,11 @@ interface Slide {
 
 const Tile: React.FC<{ label: React.ReactNode; value: string; sub?: React.ReactNode; spark?: number[] }> = ({ label, value, sub, spark }) => (
   <div className="pr-4 min-w-0">
-    <dt className="text-xs font-sans text-slate-500 dark:text-slate-400">{label}</dt>
-    <dd className="mt-0.5 text-xl sm:text-2xl font-serif font-semibold text-slate-900 dark:text-slate-100 tabular-nums">{value}</dd>
-    {sub && <dd className="text-xs font-mono text-slate-500 dark:text-slate-400">{sub}</dd>}
+    <dt className="text-xs text-slate-600 dark:text-slate-400">{label}</dt>
+    <dd className="mt-0.5 num text-lg sm:text-xl font-semibold text-slate-950 dark:text-slate-50">{value}</dd>
+    {sub && <dd className="num text-[11px] leading-snug text-slate-600 dark:text-slate-400">{sub}</dd>}
     {spark && spark.length >= 3 && (
-      <dd className="mt-1" aria-label={`Trend over the last ${spark.length} recorded days`}>
+      <dd className="mt-1 text-slate-700 dark:text-slate-300" aria-label={`Trend over the last ${spark.length} recorded days`}>
         <Sparkline data={spark} width={96} height={24} />
       </dd>
     )}
@@ -110,7 +110,7 @@ const Tile: React.FC<{ label: React.ReactNode; value: string; sub?: React.ReactN
 );
 
 const RateGrid: React.FC<{ rates: LiveRate[]; history: RatesHistory; showTrend?: boolean }> = ({ rates, history, showTrend }) => (
-  <dl className="grid grid-cols-2 lg:grid-cols-4 gap-y-4">
+  <dl className="tick-grid grid grid-cols-2 lg:grid-cols-4 gap-y-5">
     {rates.map((rate) => {
       const change = rateChange(history, rate);
       const termId = TERM_FOR[rate.id];
@@ -140,7 +140,7 @@ const RateGrid: React.FC<{ rates: LiveRate[]; history: RatesHistory; showTrend?:
 
 const RatesFooter: React.FC<{ checkedAt: Date | null; extra?: React.ReactNode }> = ({ checkedAt, extra }) => (
   <>
-    <a href={SARB_SOURCE_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 underline decoration-slate-300 hover:text-slate-900 dark:hover:text-slate-100">
+    <a href={SARB_SOURCE_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 underline decoration-slate-300 underline-offset-2 hover:text-slate-950 dark:hover:text-slate-100">
       Source: SARB <ExternalLink size={11} aria-hidden="true" />
     </a>
     {checkedAt && <> · Read {checkedAt.toLocaleTimeString('en-ZA', { hour: '2-digit', minute: '2-digit' })}, refreshed every few minutes</>}
@@ -209,12 +209,12 @@ export const NowBanner: React.FC<{ metrics: MetricCardData[] }> = ({ metrics }) 
         label: 'Decision day',
         body: (
           <div>
-            <p className="text-lg sm:text-xl font-serif font-semibold text-slate-900 dark:text-slate-100">
+            <p className="text-lg sm:text-xl font-serif font-semibold text-slate-950 dark:text-slate-50">
               Today: <Term id="mpc">Monetary Policy Committee</Term> rate announcement{event.time ? ` at ${event.time}` : ''}
             </p>
             {repoNow !== null ? (
               <p className="mt-2 text-sm text-slate-700 dark:text-slate-300">
-                The Reserve Bank feed currently shows a <Term id="repo-rate">repo rate</Term> of <strong className="tabular-nums">{formatNumber(repoNow, 2)}%</strong>.
+                The Reserve Bank feed currently shows a <Term id="repo-rate">repo rate</Term> of <strong className="num font-semibold">{formatNumber(repoNow, 2)}%</strong>.
                 {changed && reviewedRepo !== undefined && (
                   <> That differs from the last reviewed figure ({formatNumber(reviewedRepo, 2)}%), so the announcement may already be out.</>
                 )}
@@ -226,7 +226,7 @@ export const NowBanner: React.FC<{ metrics: MetricCardData[] }> = ({ metrics }) 
         ),
         footer: (
           <>
-            <a href={event.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 underline decoration-slate-300 hover:text-slate-900 dark:hover:text-slate-100">
+            <a href={event.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 underline decoration-slate-300 underline-offset-2 hover:text-slate-950 dark:hover:text-slate-100">
               Source: SARB MPC dates <ExternalLink size={11} aria-hidden="true" />
             </a>{' '}
             · Check the Reserve Bank’s statement for the decision itself.
@@ -246,7 +246,7 @@ export const NowBanner: React.FC<{ metrics: MetricCardData[] }> = ({ metrics }) 
           <>
             <RateGrid rates={policy} history={history} />
             {mismatch && repo && reviewedRepo !== undefined && (
-              <p className="mt-3 flex items-start gap-2 rounded-md border border-amber-200 dark:border-amber-900 bg-amber-50 dark:bg-amber-950/30 px-3 py-2 text-xs text-amber-900 dark:text-amber-200">
+              <p className="mt-3 flex items-start gap-2 border-l-2 border-amber-600 dark:border-amber-400 pl-3 text-xs text-amber-700 dark:text-amber-400">
                 <AlertTriangle size={14} className="mt-0.5 shrink-0" aria-hidden="true" />
                 <span>The live repo rate ({formatNumber(repo.value, 2)}%) differs from the reviewed figure on this page ({formatNumber(reviewedRepo, 2)}%). The reviewed series is updated after each MPC decision.</span>
               </p>
@@ -294,15 +294,15 @@ export const NowBanner: React.FC<{ metrics: MetricCardData[] }> = ({ metrics }) 
           label: 'Next rate decision',
           body: (
             <div>
-              <p className="text-3xl sm:text-4xl font-serif font-bold text-slate-900 dark:text-slate-100">{countdownLabel(days)}</p>
+              <p className="figure text-3xl sm:text-4xl font-semibold text-slate-950 dark:text-slate-50">{countdownLabel(days)}</p>
               <p className="mt-1 text-sm text-slate-700 dark:text-slate-300">
                 <Term id="mpc">Monetary Policy Committee</Term> announcement · {formatEventDate(mpc.date)}
               </p>
-              {!mpc.confirmed && <p className="mt-1 text-xs text-amber-700 dark:text-amber-300">Date not yet confirmed by the institution.</p>}
+              {!mpc.confirmed && <p className="mt-1 text-xs text-amber-700 dark:text-amber-400">Date not yet confirmed by the institution.</p>}
             </div>
           ),
           footer: (
-            <a href={mpc.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 underline decoration-slate-300 hover:text-slate-900 dark:hover:text-slate-100">
+            <a href={mpc.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 underline decoration-slate-300 underline-offset-2 hover:text-slate-950 dark:hover:text-slate-100">
               Source: {mpc.institution} <ExternalLink size={11} aria-hidden="true" />
             </a>
           ),
@@ -318,13 +318,13 @@ export const NowBanner: React.FC<{ metrics: MetricCardData[] }> = ({ metrics }) 
         label: 'Next data release',
         body: (
           <div>
-            <p className="text-3xl sm:text-4xl font-serif font-bold text-slate-900 dark:text-slate-100">{countdownLabel(days)}</p>
+            <p className="figure text-3xl sm:text-4xl font-semibold text-slate-950 dark:text-slate-50">{countdownLabel(days)}</p>
             <p className="mt-1 text-sm text-slate-700 dark:text-slate-300">{release.title} · {formatEventDate(release.date)}</p>
-            {!release.confirmed && <p className="mt-1 text-xs text-amber-700 dark:text-amber-300">Date not yet confirmed by the institution.</p>}
+            {!release.confirmed && <p className="mt-1 text-xs text-amber-700 dark:text-amber-400">Date not yet confirmed by the institution.</p>}
           </div>
         ),
         footer: (
-          <a href={release.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 underline decoration-slate-300 hover:text-slate-900 dark:hover:text-slate-100">
+          <a href={release.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 underline decoration-slate-300 underline-offset-2 hover:text-slate-950 dark:hover:text-slate-100">
             Source: {release.institution} <ExternalLink size={11} aria-hidden="true" />
           </a>
         ),
@@ -339,7 +339,7 @@ export const NowBanner: React.FC<{ metrics: MetricCardData[] }> = ({ metrics }) 
         key: 'indicators',
         label: 'Latest official figures',
         body: (
-          <dl className="grid grid-cols-2 lg:grid-cols-4 gap-y-4">
+          <dl className="tick-grid grid grid-cols-2 lg:grid-cols-4 gap-y-5">
             {shown.map((m) => {
               const stale = checkStaleness(m.lastPeriod).stale;
               return (
@@ -350,7 +350,7 @@ export const NowBanner: React.FC<{ metrics: MetricCardData[] }> = ({ metrics }) 
                   sub={
                     <>
                       Period {m.lastPeriod}
-                      {stale && <span className="block text-amber-700 dark:text-amber-300">Older than usual</span>}
+                      {stale && <span className="block text-amber-700 dark:text-amber-400">Older than usual</span>}
                     </>
                   }
                 />
@@ -361,7 +361,7 @@ export const NowBanner: React.FC<{ metrics: MetricCardData[] }> = ({ metrics }) 
         footer: (
           <>
             Reviewed series from the World Bank, Stats SA and the Reserve Bank ·{' '}
-            <Link to="/verify" className="underline decoration-slate-300 hover:text-slate-900 dark:hover:text-slate-100">Sources and verification status</Link>
+            <Link to="/verify" className="underline decoration-slate-300 underline-offset-2 hover:text-slate-950 dark:hover:text-slate-100">Sources and verification status</Link>
           </>
         ),
       });
@@ -374,12 +374,12 @@ export const NowBanner: React.FC<{ metrics: MetricCardData[] }> = ({ metrics }) 
         label: 'Newest brief',
         body: (
           <div>
-            <p className="text-lg sm:text-xl font-serif font-semibold text-slate-900 dark:text-slate-100 leading-snug">{article.title}</p>
+            <p className="text-lg sm:text-xl font-serif font-semibold text-slate-950 dark:text-slate-50 leading-snug">{article.title}</p>
             <p className="mt-2 text-sm text-slate-700 dark:text-slate-300 line-clamp-3">{article.summary}</p>
           </div>
         ),
         footer: (
-          <Link to={`/briefs#${article.slug}`} className="underline decoration-slate-300 hover:text-slate-900 dark:hover:text-slate-100">
+          <Link to={`/briefs#${article.slug}`} className="underline decoration-slate-300 underline-offset-2 hover:text-slate-950 dark:hover:text-slate-100">
             Read the brief
           </Link>
         ),
@@ -401,23 +401,23 @@ export const NowBanner: React.FC<{ metrics: MetricCardData[] }> = ({ metrics }) 
   const current = count ? slides[((index % count) + count) % count] : null;
   const go = (delta: number) => setIndex((i) => (((i + delta) % count) + count) % count);
 
-  const shell = 'mb-10 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900';
+  const band = 'border-b border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900';
   const loading = live.status === 'loading' || !staticLoaded;
 
   if (loading) {
     return (
-      <section className={shell} aria-label="What matters now" aria-busy="true">
-        <div className="h-36 animate-pulse bg-slate-100/70 dark:bg-slate-800/40 rounded-lg" />
+      <section className={band} aria-label="What matters now" aria-busy="true">
+        <div className="frame h-32" />
       </section>
     );
   }
   if (!current) return null;
 
-  const btn = 'inline-flex h-7 w-7 items-center justify-center rounded-md border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-emerald-600';
+  const btn = 'inline-flex h-7 w-7 items-center justify-center border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-slate-950 dark:hover:border-slate-200 focus-visible:outline-2 focus-visible:outline-accent';
 
   return (
     <section
-      className={shell}
+      className={band}
       aria-roledescription="carousel"
       aria-label="What matters now"
       onMouseEnter={() => setHovering(true)}
@@ -425,66 +425,66 @@ export const NowBanner: React.FC<{ metrics: MetricCardData[] }> = ({ metrics }) 
       onFocus={() => setFocusWithin(true)}
       onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocusWithin(false); }}
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 px-4 pt-3">
-        <h2 className="text-sm font-serif font-semibold text-slate-900 dark:text-slate-100 flex items-center gap-2">
-          <span className="relative flex h-2 w-2" aria-hidden="true">
-            <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-60 motion-safe:animate-ping" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-600 dark:bg-emerald-400" />
-          </span>
-          What matters now
-          <span className="font-mono text-xs font-normal uppercase tracking-wider text-slate-500 dark:text-slate-400">· {current.label}</span>
-        </h2>
-        {count > 1 && (
-          <div className="flex items-center gap-1.5">
-            <button type="button" className={btn} onClick={() => go(-1)} aria-label="Previous slide"><ChevronLeft size={14} aria-hidden="true" /></button>
-            {!reducedMotion && (
-              <button type="button" className={btn} onClick={() => setUserPaused((p) => !p)} aria-label={userPaused ? 'Start automatic rotation' : 'Pause automatic rotation'}>
-                {userPaused ? <Play size={13} aria-hidden="true" /> : <Pause size={13} aria-hidden="true" />}
-              </button>
-            )}
-            <button type="button" className={btn} onClick={() => go(1)} aria-label="Next slide"><ChevronRight size={14} aria-hidden="true" /></button>
+      <div className="frame py-4 grid lg:grid-cols-[13rem_1fr] gap-x-10 gap-y-3">
+        <div className="flex lg:flex-col items-start justify-between lg:justify-start gap-3">
+          <div>
+            <h2 className="font-serif text-lg font-semibold leading-tight text-slate-950 dark:text-white">What matters now</h2>
+            <p className="mt-0.5 text-xs font-medium text-accent">{current.label}</p>
           </div>
-        )}
-      </div>
-
-      <div
-        key={current.key}
-        className="px-4 py-4 min-h-40"
-        role="group"
-        aria-roledescription="slide"
-        aria-label={`${(((index % count) + count) % count) + 1} of ${count}: ${current.label}`}
-        aria-live={rotating ? 'off' : 'polite'}
-      >
-        {current.body}
-      </div>
-
-      {live.status === 'unavailable' && (
-        <p className="mx-4 mb-2 text-xs font-mono text-slate-500 dark:text-slate-400">
-          Live Reserve Bank figures could not be loaded, so those slides are hidden. The rest is unaffected.
-        </p>
-      )}
-
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 dark:border-slate-800 px-4 py-2">
-        <p className="text-xs font-mono text-slate-500 dark:text-slate-400 min-w-0 flex-1">{current.footer}</p>
-        {count > 1 && (
-          <div className="flex items-center gap-1" role="group" aria-label="Choose a slide">
-            {slides.map((s, i) => {
-              const active = s.key === current.key;
-              return (
-                <button
-                  key={s.key}
-                  type="button"
-                  onClick={() => setIndex(i)}
-                  aria-label={`Show slide ${i + 1}: ${s.label}`}
-                  aria-current={active}
-                  className="p-1 focus-visible:outline-2 focus-visible:outline-emerald-600 rounded"
-                >
-                  <span className={`block h-1.5 rounded-full transition-all ${active ? 'w-5 bg-emerald-600 dark:bg-emerald-400' : 'w-1.5 bg-slate-300 dark:bg-slate-600'}`} />
+          {count > 1 && (
+            <div className="flex items-center gap-1.5 lg:mt-1">
+              <button type="button" className={btn} onClick={() => go(-1)} aria-label="Previous slide"><ChevronLeft size={14} aria-hidden="true" /></button>
+              {!reducedMotion && (
+                <button type="button" className={btn} onClick={() => setUserPaused((p) => !p)} aria-label={userPaused ? 'Start automatic rotation' : 'Pause automatic rotation'}>
+                  {userPaused ? <Play size={13} aria-hidden="true" /> : <Pause size={13} aria-hidden="true" />}
                 </button>
-              );
-            })}
+              )}
+              <button type="button" className={btn} onClick={() => go(1)} aria-label="Next slide"><ChevronRight size={14} aria-hidden="true" /></button>
+            </div>
+          )}
+        </div>
+
+        <div className="min-w-0">
+          <div
+            key={current.key}
+            className="min-h-[6.5rem]"
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`${(((index % count) + count) % count) + 1} of ${count}: ${current.label}`}
+            aria-live={rotating ? 'off' : 'polite'}
+          >
+            {current.body}
           </div>
-        )}
+
+          {live.status === 'unavailable' && (
+            <p className="mt-2 text-xs text-slate-600 dark:text-slate-400">
+              Live Reserve Bank figures could not be loaded, so those slides are hidden. The rest is unaffected.
+            </p>
+          )}
+
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-slate-300 dark:border-slate-700 pt-2">
+            <p className="text-[11px] leading-snug text-slate-600 dark:text-slate-400 min-w-0 flex-1">{current.footer}</p>
+            {count > 1 && (
+              <div className="flex items-center" role="group" aria-label="Choose a slide">
+                {slides.map((s, i) => {
+                  const active = s.key === current.key;
+                  return (
+                    <button
+                      key={s.key}
+                      type="button"
+                      onClick={() => setIndex(i)}
+                      aria-label={`Show slide ${i + 1}: ${s.label}`}
+                      aria-current={active}
+                      className="px-1 py-2 focus-visible:outline-2 focus-visible:outline-accent"
+                    >
+                      <span className={`block h-0.5 w-5 ${active ? 'bg-accent' : 'bg-slate-300 dark:bg-slate-600'}`} />
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        </div>
       </div>
     </section>
   );
