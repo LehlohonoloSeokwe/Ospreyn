@@ -1,9 +1,9 @@
 johannesburg-skyline:
   image: /uploads/IMG_1376.jpeg
   source: Own photograph
-  photographer: Test Photographer
-  pageUrl: ''
-  alt: A test picture
+  photographer: StevePB
+  pageUrl: https://pixabay.com/photos/coins-banknotes-money-currency-1726618/
+  alt: Currency
 cape-town-cbd:
   image: ''
   source: ''
